@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { openArcade } from "@/lib/arcade";
 import type { VoxelItem } from "@/lib/voxel-stage";
 
 type Props = {
@@ -29,13 +30,16 @@ export default function VoxelStage({ items, layout, figureId, className }: Props
         figure?.decode().catch(() => {}),
       ]);
       if (cancelled) return;
-      destroy = createVoxelStage({
+      const stop = createVoxelStage({
         canvas: canvas!,
         items,
         layout,
         figure,
         still: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+        // Breaking all the items of the hero opens the hidden game.
+        onAllBroken: layout === "orbit" ? openArcade : undefined,
       });
+      if (stop) destroy = stop;
     }
 
     // The scene is decoration: it loads when it is near the screen and the

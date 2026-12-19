@@ -1,3 +1,4 @@
+import ArcadeButton from "@/components/arcade/button";
 import VoxelStage from "@/components/voxel-stage";
 import WarpText from "@/components/warp-text";
 import { contacts, cvUrl, emailUrl } from "@/constants";
@@ -9,7 +10,10 @@ export default function Contact() {
   return (
     <footer id="contato" className={styles.section}>
       <div className={styles.panel}>
-        <VoxelStage className={styles.gamepad} items={items} layout="center" />
+        <ArcadeButton className={styles.start}>
+          <VoxelStage className={styles.gamepad} items={items} layout="center" />
+          <span className={styles.start_label}>Aperte start</span>
+        </ArcadeButton>
 
         <h2 className={styles.heading}>
           <WarpText text={"Falta o player\u00a02"} />

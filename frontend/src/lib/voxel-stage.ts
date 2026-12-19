@@ -1,3 +1,4 @@
+import { frameDelta } from "./frame";
 import { palette, sprites, type SpriteName } from "./sprites";
 
 // Draws sprites as voxels with plain WebGL2. Every cube is static on the GPU;
@@ -6,7 +7,7 @@ import { palette, sprites, type SpriteName } from "./sprites";
 
 export type VoxelItem = {
   sprite: SpriteName;
-  /** Height of the item as a fraction of the figure (orbit) or canvas (center). */
+  /** Height of the item as a fraction of the figure (orbit) or canvas (center, free). */
   size: number;
   /** Starting angle on the orbit, in turns. */
   angle?: number;
@@ -14,13 +15,32 @@ export type VoxelItem = {
   height?: number;
 };
 
+/** Part of an item that the "free" layout leaves to its owner. */
+export type VoxelBody = {
+  /** Position from the centre of the canvas, in canvas heights. */
+  left: number;
+  top: number;
+  yaw: number;
+  pitch: number;
+  /** How far apart the cubes are: 0 is whole, above 2.4 they are gone. */
+  burst: number;
+  velocity: number;
+  /** Burst that the item settles at. */
+  rest: number;
+};
+
 type Options = {
   canvas: HTMLCanvasElement;
   items: VoxelItem[];
-  layout: "orbit" | "center";
+  /** "free" leaves the position of the items to onStep. */
+  layout: "orbit" | "center" | "free";
   /** Image the items orbit. Its transparent pixels let items show through. */
-  figure: HTMLImageElement | null;
+  figure?: HTMLImageElement | null;
   still: boolean;
+  /** Runs before each frame, with the time since the last one in seconds. */
+  onStep?: (delta: number, bodies: VoxelBody[]) => void;
+  /** Runs after every item was broken apart by the visitor. */
+  onAllBroken?: () => void;
 };
 
 const CUBE_DEPTH = 2;
@@ -176,9 +196,18 @@ function spriteInstances(name: SpriteName) {
   return { data: new Float32Array(data), count: data.length / 10, rows: rows.length };
 }
 
-export function createVoxelStage({ canvas, items, layout, figure, still }: Options) {
+/** Returns the function that stops the scene, or null without WebGL2. */
+export function createVoxelStage({
+  canvas,
+  items,
+  layout,
+  figure = null,
+  still,
+  onStep,
+  onAllBroken,
+}: Options) {
   const gl = canvas.getContext("webgl2", { alpha: true, antialias: true });
-  if (!gl) return () => {};
+  if (!gl) return null;
 
   const program = createProgram(gl, vertexShader, fragmentShader);
   const uniform = (name: string) => gl.getUniformLocation(program, name);
@@ -222,6 +251,9 @@ export function createVoxelStage({ canvas, items, layout, figure, still }: Optio
       index,
       burst: still ? 0 : 1.5 + index * 0.18,
       velocity: 0,
+      rest: 0,
+      left: 0,
+      top: 0,
       yaw: 0,
       pitch: 0,
       // Last position on screen, in pixels from the centre of the canvas.
@@ -254,6 +286,7 @@ export function createVoxelStage({ canvas, items, layout, figure, still }: Optio
   const anchor = { x: 0, y: 0, width: 1, height: 1 };
   const pointer = { x: 0, y: 0, inside: false };
   const look = { x: 0, y: 0 };
+  const broken = new Set<number>();
   let hovered = -1;
   let frame = 0;
   let last = 0;
@@ -280,6 +313,9 @@ export function createVoxelStage({ canvas, items, layout, figure, still }: Optio
   }
 
   function place(body: (typeof bodies)[number]) {
+    if (layout === "free") {
+      return { x: body.left * size.height, y: body.top * size.height, z: 0 };
+    }
     if (layout === "center") {
       body.yaw = look.x * 0.8 - 0.4 + Math.sin(time * 0.7) * 0.25;
       body.pitch = -look.y * 0.5 + 0.35 + Math.sin(time * 0.9) * 0.08;
@@ -366,7 +402,7 @@ export function createVoxelStage({ canvas, items, layout, figure, still }: Optio
   }
 
   function tick(now: number) {
-    const delta = Math.min((now - last) / 1000, 1 / 30);
+    const delta = frameDelta(now, last);
     last = now;
     time += delta;
 
@@ -376,8 +412,9 @@ export function createVoxelStage({ canvas, items, layout, figure, still }: Optio
 
     // The orbit falls apart as the page scrolls away from it.
     const scatter = layout === "orbit" ? Math.max(0, window.scrollY / size.height - 0.15) * 1.6 : 0;
+    onStep?.(delta, bodies);
     for (const body of bodies) {
-      const rest = scatter + (body.index === hovered ? 0.1 : 0);
+      const rest = body.rest + scatter + (body.index === hovered ? 0.1 : 0);
       body.velocity += ((rest - body.burst) * 26 - body.velocity * 6.5) * delta;
       body.burst += body.velocity * delta;
     }
@@ -407,7 +444,13 @@ export function createVoxelStage({ canvas, items, layout, figure, still }: Optio
 
   function onPress(event: PointerEvent) {
     const body = bodies[toCanvas(event)];
-    if (body) body.velocity = 11;
+    if (!body) return;
+    body.velocity = 11;
+    broken.add(body.index);
+    if (broken.size === bodies.length) {
+      broken.clear();
+      onAllBroken?.();
+    }
   }
 
   function play() {

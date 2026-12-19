@@ -49,6 +49,19 @@ export const sprites = {
     ".LLLLLLSS.",
     "...SSSS...",
   ],
+  // The coin of the hidden game, lit up to stand out from the obstacles.
+  token: [
+    "...AAAA...",
+    ".AAAAAAAS.",
+    ".AAWWAAAS.",
+    "AAWAAAAAAS",
+    "AAWAAAAAAS",
+    "AAWAAAAAAS",
+    "AAAAAAAAAS",
+    ".AAAAAAAS.",
+    ".AAAAAASS.",
+    "...SSSS...",
+  ],
   gamepad: [
     "..DDDD...DDDD..",
     ".DDDDDDDDDDDDD.",

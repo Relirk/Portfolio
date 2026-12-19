@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Albert_Sans, Anybody, Water_Brush } from "next/font/google";
+import Arcade from "@/components/arcade";
 import Header from "@/components/header";
 import ProjectModal from "@/components/project-modal";
 import { siteUrl } from "@/constants";
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main>{children}</main>
         <ProjectModal />
+        <Arcade />
       </body>
     </html>
   );
