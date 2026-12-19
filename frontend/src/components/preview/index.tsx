@@ -30,8 +30,14 @@ function Clip({ project, className = "", controls }: Props) {
     video.muted = true;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (controls) {
-      play(video);
-      return;
+      const start = () => play(video);
+      if (document.readyState === "complete") {
+        start();
+        return;
+      }
+      // On a slow network the clip would hold back the cover.
+      window.addEventListener("load", start, { once: true });
+      return () => window.removeEventListener("load", start);
     }
 
     const link = video.closest("a");

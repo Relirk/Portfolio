@@ -58,7 +58,7 @@ export default function Ring() {
                 index={index}
                 sizes="20rem"
                 twoSided
-                eager={index < 4}
+                eager
               />
             ))}
           </div>

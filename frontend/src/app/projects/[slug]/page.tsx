@@ -115,7 +115,7 @@ export default async function ProjectPage({ params }: Props) {
               project={project}
               sizes="(max-width: 80rem) 100vw, 76rem"
               alt={`Tela do projeto ${project.title}`}
-              eager
+              priority
             />
             <Preview project={project} controls />
           </div>

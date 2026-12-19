@@ -1,3 +1,12 @@
+/* Stands in for Anybody while it loads, about as wide, so titles do not rewrap. */
+@font-face {
+  font-family: "Display Fallback";
+  src:
+    local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold"), local("Roboto Bold"),
+    local("Roboto-Bold"), local("Liberation Sans Bold");
+  size-adjust: 70%;
+}
+
 :root {
   /* Three colours: ink, paper and the lime of the logo. The lime marks only what
      is active or in focus; everything else is a tint of ink or paper. */

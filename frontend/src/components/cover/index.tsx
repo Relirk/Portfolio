@@ -7,6 +7,8 @@ type Props = {
   alt?: string;
   className?: string;
   eager?: boolean;
+  /** For the cover that is the main picture of its page. */
+  priority?: boolean;
 };
 
 // Share of the picture that stays visible in the upright cards.
@@ -19,7 +21,7 @@ export function coverPosition({ cover_focus = 0.5 }: Project) {
 }
 
 /** Project cover in two widths; "npm run thumbs" creates the small one. */
-export default function Cover({ project, sizes, alt = "", className, eager }: Props) {
+export default function Cover({ project, sizes, alt = "", className, eager, priority }: Props) {
   const large = project.cover_image;
   const small = large.replace(/\.webp$/, "-640.webp");
   return (
@@ -33,7 +35,8 @@ export default function Cover({ project, sizes, alt = "", className, eager }: Pr
       style={{ objectPosition: coverPosition(project) }}
       width={1200}
       height={675}
-      loading={eager ? "eager" : "lazy"}
+      loading={eager || priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : undefined}
       decoding="async"
       draggable={false}
     />

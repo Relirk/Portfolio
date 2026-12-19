@@ -7,7 +7,14 @@ import { siteUrl } from "@/constants";
 import "./globals.css";
 
 const body = Albert_Sans({ subsets: ["latin"], variable: "--font-body" });
-const display = Anybody({ subsets: ["latin"], axes: ["wdth"], variable: "--font-display" });
+const display = Anybody({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-display",
+  // Titles use a narrow width, which the automatic fallback does not know.
+  adjustFontFallback: false,
+  fallback: ["Display Fallback"],
+});
 const brush = Water_Brush({ subsets: ["latin"], weight: "400", variable: "--font-brush" });
 
 const title = "Francisco Olvera | Game designer e desenvolvedor front-end";
