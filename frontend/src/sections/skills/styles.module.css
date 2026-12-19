@@ -1,0 +1,164 @@
+.section {
+  position: relative;
+  margin-top: calc(var(--cut) * -1);
+  padding: calc(var(--cut) + 5rem) 0 5rem;
+  overflow: clip;
+  background: var(--paper);
+  clip-path: polygon(0 0, 100% var(--cut), 100% 100%, 0 100%);
+  /* Skips layout and paint until the section is near the screen */
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 67rem;
+}
+
+.heading {
+  max-width: 110rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  font-size: clamp(5rem, 17vw, 18rem);
+  line-height: 0.8;
+}
+
+.slabs {
+  --skew: -7deg;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 4rem -2.5rem 0;
+}
+
+.slab {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--paper);
+  transform: skewX(var(--skew));
+}
+
+.content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  height: 100%;
+  min-height: 34rem;
+  padding: 2rem 1.5rem 2rem 4rem;
+  transform: skewX(calc(var(--skew) * -1));
+}
+
+.slab:first-child .content {
+  padding-left: calc(var(--gutter) + 3.5rem);
+}
+
+.ghost {
+  position: absolute;
+  right: -3rem;
+  bottom: -2rem;
+  width: 20rem;
+  opacity: 0.06;
+  transition: transform 600ms var(--ease-out);
+}
+
+.sprite {
+  height: 5rem;
+  width: auto;
+}
+
+.title {
+  margin-top: auto;
+  font-size: clamp(2.5rem, 4.4vw, 5rem);
+}
+
+.list {
+  position: relative;
+  margin: 1.25rem 0 1.75rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.link {
+  position: relative;
+  padding: 0.25rem 0;
+  color: inherit;
+  font-weight: 700;
+  text-underline-offset: 0.3em;
+  text-decoration-color: var(--lime);
+  text-decoration-thickness: 2px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .slab:hover .ghost {
+    transform: translate(-2rem, -2rem) rotate(-8deg) scale(1.12);
+  }
+
+  .slab:hover .sprite {
+    animation: hop 500ms steps(4) 2;
+  }
+}
+
+@keyframes hop {
+  50% {
+    transform: translateY(-0.9rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .slab {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+
+    .slab:nth-child(2) {
+      --from: 12rem;
+    }
+
+    .slab:nth-child(3) {
+      --from: 17rem;
+    }
+
+    .slab:nth-child(4) {
+      --from: 22rem;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(var(--from, 7rem)) skewX(var(--skew));
+  }
+}
+
+@media (max-width: 66rem) {
+  .slabs {
+    --skew: 0deg;
+    grid-template-columns: 1fr 1fr;
+    margin: 3rem var(--gutter) 0;
+  }
+
+  .content,
+  .slab:first-child .content {
+    min-height: 26rem;
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .slabs {
+    grid-template-columns: 1fr;
+  }
+
+  .content,
+  .slab:first-child .content {
+    min-height: 0;
+  }
+
+  .sprite {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    height: 4rem;
+  }
+}

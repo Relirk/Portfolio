@@ -1,0 +1,172 @@
+.modal {
+  width: min(62rem, calc(100% - 1.5rem));
+  max-width: none;
+  max-height: calc(100dvh - 1.5rem);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.modal[open] {
+  display: flex;
+}
+
+.modal::backdrop {
+  background: rgb(18 20 28 / 0.82);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--ink) transparent;
+}
+
+.art {
+  position: relative;
+  background: var(--ink);
+}
+
+.image {
+  width: 100%;
+  height: clamp(13rem, 44dvh, 27rem);
+  object-fit: cover;
+  view-transition-name: project-cover;
+}
+
+/* Title in a notch cut out of the picture */
+.title {
+  --r: 1rem;
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  max-width: min(85%, 40rem);
+  padding: 1.1rem 1.75rem 0.25rem 2rem;
+  border-top-right-radius: var(--r);
+  background: var(--paper);
+  font-size: clamp(1.75rem, 4.6vw, 3.25rem);
+}
+
+.title::before,
+.title::after {
+  content: "";
+  position: absolute;
+  width: var(--r);
+  height: var(--r);
+  background: radial-gradient(circle at 100% 0, transparent calc(var(--r) - 0.5px), var(--paper) var(--r));
+}
+
+.title::before {
+  bottom: 100%;
+  left: 0;
+}
+
+.title::after {
+  bottom: 0;
+  left: 100%;
+}
+
+.body {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1rem 2rem 2rem;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  font-weight: 600;
+}
+
+.meta span + span {
+  font-weight: 400;
+}
+
+.sprite {
+  height: 1.75rem;
+  padding: 0.3rem;
+  border-radius: 0.4rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.description {
+  max-width: 68ch;
+}
+
+.description ul {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+  padding-left: 1.2rem;
+  list-style: square;
+}
+
+.description p + p {
+  margin-top: 0.75rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out), background-color 160ms ease, color 160ms ease;
+}
+
+.close svg {
+  width: 1.1rem;
+}
+
+.close:focus-visible {
+  outline-color: var(--lime);
+  outline-offset: -6px;
+}
+
+.close:active {
+  transform: scale(0.94);
+}
+
+@media (hover: hover) {
+  .close:hover {
+    background: var(--lime);
+    color: var(--ink);
+  }
+}
+
+@media (max-width: 40rem) {
+  .title {
+    padding-left: 1.25rem;
+  }
+
+  .body {
+    padding: 1rem 1.25rem 1.5rem;
+  }
+
+  .actions > * {
+    flex: 1 1 100%;
+  }
+}

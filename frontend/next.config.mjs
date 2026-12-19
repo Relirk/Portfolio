@@ -1,19 +1,17 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // The whole site is static, so it is served as plain files by Firebase Hosting.
+  output: "export",
+  // agentRules and agentUpgrade stop "next dev" from generating an AGENTS.md file.
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+    // Most visits to a portfolio are the first one, so skip the extra CSS request.
+    inlineCss: true,
+  },
   images: {
-    unoptimized: true, // sem essa merda as imagens não aparecem em prod
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-        pathname: "**",
-      },
-      {
-        protocol: "https",
-        hostname: "firebasestorage.googleapis.com",
-        pathname: "**",
-      },
-    ],
+    // A static export has no server to optimise images on demand.
+    unoptimized: true,
   },
 };
 

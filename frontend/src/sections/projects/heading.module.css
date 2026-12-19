@@ -1,0 +1,47 @@
+.heading {
+  display: grid;
+  grid-template-columns: auto 12rem minmax(15rem, 24rem);
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  max-width: 110rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.title {
+  font-size: clamp(4.5rem, 11.5vw, 13.5rem);
+  line-height: 0.8;
+}
+
+.item {
+  width: 12rem;
+  height: 12rem;
+  pointer-events: none;
+}
+
+.text {
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+@media (max-width: 60rem) {
+  .heading {
+    grid-template-columns: minmax(0, 1fr) 6rem;
+  }
+
+  .item {
+    width: 6rem;
+    height: 6rem;
+  }
+
+  .text {
+    grid-column: 1 / -1;
+    font-size: 1.15rem;
+  }
+
+  .title {
+    font-size: clamp(2.6rem, 13.6vw, 8rem);
+  }
+}

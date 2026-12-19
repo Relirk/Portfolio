@@ -1,0 +1,396 @@
+.section {
+  position: relative;
+  margin-top: calc(var(--cut) * -1);
+  padding: calc(var(--cut) + 4rem) 0 calc(var(--cut) + 3rem);
+  overflow: clip;
+  background: var(--ink);
+  color: #fff;
+  clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%);
+}
+
+.section :focus-visible {
+  outline-color: var(--lime);
+}
+
+/* Faint light on the floor */
+.floor {
+  position: absolute;
+  inset: auto -10% 0;
+  height: 60%;
+  background: radial-gradient(
+    50% 60% at 50% 72%,
+    rgb(255 255 255 / 0.1),
+    transparent
+  );
+}
+
+.ghost {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  color: transparent;
+  font: 900 clamp(8rem, 25vw, 27rem) / 0.8 var(--display);
+  font-stretch: 100%;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  translate: -50% -50%;
+  -webkit-text-stroke: 2px rgb(255 255 255 / 0.12);
+  animation: widen 800ms var(--ease-out);
+}
+
+@keyframes widen {
+  from {
+    opacity: 0;
+    transform: scaleX(1.5);
+  }
+}
+
+.top {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  max-width: 110rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.heading {
+  font-size: clamp(2.75rem, 7vw, 7rem);
+}
+
+.classes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.class {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.5rem 1.1rem;
+  border: 2px solid rgb(255 255 255 / 0.28);
+  border-radius: 0.75rem;
+  background: var(--ink);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out), background-color 200ms ease, color 200ms ease,
+    border-color 200ms ease;
+}
+
+.class[aria-pressed="true"] {
+  border-color: var(--paper);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.class:active {
+  transform: scale(0.97);
+}
+
+.class_sprite {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+@media (hover: hover) {
+  .class[aria-pressed="false"]:hover {
+    border-color: #fff;
+  }
+}
+
+.deck {
+  --card-width: min(22rem, 70vw);
+  --card-height: calc(var(--card-width) * 1.36);
+  position: relative;
+  margin-top: 3.5rem;
+}
+
+.stage {
+  position: relative;
+  height: calc(var(--card-height) + 3rem);
+  perspective: 75rem;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+
+.stage[data-dragging] {
+  cursor: grabbing;
+}
+
+.card,
+.back {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  width: var(--card-width);
+  height: var(--card-height);
+  margin-left: calc(var(--card-width) / -2);
+  color: #fff;
+  text-decoration: none;
+  transform-style: preserve-3d;
+  will-change: transform;
+  -webkit-user-drag: none;
+}
+
+.back {
+  display: grid;
+  place-items: center;
+  border: 2px solid rgb(255 255 255 / 0.14);
+  border-radius: var(--radius);
+  background: repeating-linear-gradient(135deg, var(--ink-raised) 0 10px, var(--ink) 10px 20px);
+}
+
+.back_sprite {
+  width: 6rem;
+  max-height: 6rem;
+  color: rgb(255 255 255 / 0.2);
+}
+
+.card:focus-visible {
+  outline-offset: 14px;
+  border-radius: var(--radius);
+}
+
+.stage[data-dragging] .card {
+  cursor: grabbing;
+}
+
+/* Thin offset lines around the card in front */
+.frame {
+  position: absolute;
+  inset: -0.6rem -0.6rem 0.6rem 0.6rem;
+  border: 2px solid var(--lime);
+  border-radius: calc(var(--radius) + 0.2rem);
+  opacity: 0;
+  transform: translate(-0.6rem, 0.6rem);
+  transition: opacity 250ms ease, transform 450ms var(--ease-out);
+}
+
+.card[aria-current] .frame {
+  opacity: 1;
+  transform: none;
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--ink-raised);
+}
+
+.cover {
+  width: calc(100% - 3.25rem);
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Keeps the name readable over any picture */
+.art::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgb(18 20 28 / 0.92) 70%);
+}
+
+.spine {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 3.25rem;
+  padding: 1.1rem 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 900 1.15rem/1 var(--display);
+  font-stretch: 100%;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+  transition: background-color 250ms ease;
+}
+
+.card[aria-current] .spine {
+  background: var(--lime);
+}
+
+.spine_sprite {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.spine_year {
+  margin-top: auto;
+}
+
+.dim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--ink);
+  opacity: 0;
+}
+
+/* The name floats in front of the card and breaks out of its left edge. */
+.name,
+.long_name {
+  position: absolute;
+  bottom: 1.5rem;
+  left: -1.4rem;
+  max-width: calc(100% - 2.75rem);
+  font: 900 3.1rem/0.88 var(--display);
+  font-stretch: 72%;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+  text-transform: uppercase;
+  text-wrap: balance;
+  transform: translateZ(50px);
+  transition: opacity 250ms ease;
+}
+
+.long_name {
+  font-size: 2.1rem;
+}
+
+.card:not([aria-current]) :is(.name, .long_name) {
+  opacity: 0.35;
+}
+
+.controls {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr minmax(12rem, 30rem) 1fr;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 110rem;
+  margin: 1.5rem auto 0;
+  padding-inline: var(--gutter);
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-self: start;
+  max-width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out), opacity 160ms ease;
+}
+
+.step:last-child {
+  justify-self: end;
+}
+
+.step:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.step:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.step_label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chevron {
+  flex-shrink: 0;
+  width: 2.2rem;
+}
+
+.track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 2.5rem;
+  padding: 0 2rem 0 1rem;
+  overflow: hidden;
+  background: var(--ink-raised);
+  clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 50%, calc(100% - 1rem) 100%, 0 100%);
+  font-size: 0.95rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.progress {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.hint,
+.count {
+  position: relative;
+  padding: 0.1rem 0.5rem;
+  border-radius: 0.3rem;
+  background: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 44rem) {
+  .section {
+    padding-top: calc(var(--cut) + 2.5rem);
+  }
+
+  .classes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  .deck {
+    margin-top: 2rem;
+  }
+
+  .name {
+    left: -1rem;
+    font-size: 2.4rem;
+  }
+
+  .long_name {
+    left: -1rem;
+    font-size: 1.7rem;
+  }
+
+  .controls {
+    grid-template-columns: auto 1fr auto;
+    gap: 0.75rem;
+  }
+
+  .track {
+    padding: 0 1.25rem 0 0.4rem;
+    font-size: 0.85rem;
+  }
+
+  .step_label {
+    display: none;
+  }
+
+  .step {
+    min-width: 2.75rem;
+    justify-content: center;
+  }
+}

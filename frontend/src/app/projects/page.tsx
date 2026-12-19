@@ -1,10 +1,22 @@
-import ProjectsSection from '@/sections/projects'
+import type { Metadata } from "next";
+import Contact from "@/sections/contact";
+import Fan from "@/sections/projects/fan";
+import Helix from "@/sections/projects/helix";
+import Rack from "@/sections/projects/rack";
+import Ring from "@/sections/projects/ring";
+import Walls from "@/sections/projects/walls";
 
-export default async function Projects() {
+export const metadata: Metadata = { title: "Projetos" };
 
+export default function Projects() {
   return (
     <>
-      <ProjectsSection/>
+      <Ring />
+      <Fan />
+      <Walls />
+      <Helix />
+      <Rack />
+      <Contact />
     </>
   );
 }

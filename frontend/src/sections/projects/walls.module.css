@@ -1,0 +1,75 @@
+.section {
+  position: relative;
+  margin-top: calc(var(--cut) * -1);
+  padding: calc(var(--cut) + 4rem) 0 calc(var(--cut) + 4rem);
+  overflow: clip;
+  background: var(--ink);
+  color: var(--paper);
+  clip-path: polygon(0 0, 100% var(--cut), 100% 100%, 0 100%);
+}
+
+.row {
+  --w: clamp(14rem, 21vw, 24rem);
+  position: relative;
+  height: calc(var(--w) * 0.62);
+  margin-top: 4rem;
+  perspective: 62rem;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.row[data-dragging],
+.row[data-dragging] a {
+  cursor: grabbing;
+}
+
+.card {
+  position: absolute;
+  left: 50%;
+  width: var(--w);
+  height: 100%;
+  margin-left: calc(var(--w) / -2);
+  transform: translateX(calc(var(--i) * 107%));
+}
+
+.card [data-front] {
+  overflow: visible;
+  background: none;
+}
+
+.card img {
+  border-radius: var(--radius);
+}
+
+/* Slanted tag that breaks out of the picture */
+.card [data-name] {
+  right: auto;
+  bottom: -0.9rem;
+  left: 1.25rem;
+  max-width: calc(100% - 1.5rem);
+  padding: 0.7rem 1.1rem 0.55rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: clamp(1.05rem, 1.35vw, 1.4rem);
+  transform: skewX(-9deg) rotate(-2deg);
+  transition: transform 300ms var(--ease-out), background-color 200ms ease;
+}
+
+@media (hover: hover) {
+  .card:hover img {
+    transform: none;
+  }
+
+  .card:hover [data-front] {
+    transform: translateZ(60px);
+  }
+
+  .card:hover [data-name] {
+    background: var(--lime);
+    transform: skewX(-9deg) rotate(-5deg) scale(1.1);
+  }
+}
+
+.card [data-front] {
+  transition: transform 350ms var(--ease-out);
+}

@@ -1,25 +1,175 @@
-@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap');
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@200..900&family=Water+Brush&display=swap&display=swap");
+:root {
+  /* Three colours: ink, paper and the lime of the logo. The lime marks only what
+     is active or in focus; everything else is a tint of ink or paper. */
+  --paper: #e9e9ec;
+  --paper-dim: #d3d4da;
+  --ink: #12141c;
+  --ink-raised: #1d202c;
+  --muted: #a9adbd;
+  --lime: #ccff00;
 
-html, body, #app {
-  height: 100vh;
-  overflow-x: hidden;
-  --background: #24202a;
-  --background-dark: #111014;
+  --display: var(--font-display), sans-serif;
+  --gutter: clamp(1rem, 3vw, 3rem);
+  --radius: 1.25rem;
+  /* Height of the diagonal cuts between sections */
+  --cut: clamp(2.5rem, 7vw, 7rem);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: clip;
+  scroll-padding-top: 5.5rem;
+  scrollbar-color: var(--ink) var(--paper);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  background-color: var(--background);
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-body::-webkit-scrollbar {
-  display: none;
+  overflow-x: clip;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.55 var(--font-body), sans-serif;
+  -webkit-tap-highlight-color: transparent;
 }
 
-#app {
-  display: flex;
-  flex-direction: column;
-  padding: 20px;
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 900;
+  font-stretch: 72%;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+p,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.button {
+  --bevel: 0.75rem;
+  display: inline-grid;
+  place-items: center;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.75rem;
+  background: var(--ink);
+  color: #fff;
+  clip-path: polygon(
+    var(--bevel) 0,
+    100% 0,
+    100% calc(100% - var(--bevel)),
+    calc(100% - var(--bevel)) 100%,
+    0 100%,
+    0 var(--bevel)
+  );
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 160ms var(--ease-out), background-color 160ms ease, color 160ms ease;
+}
+
+.button-quiet {
+  background: rgb(255 255 255 / 0.9);
+  color: var(--ink);
+}
+
+/* The clipped corners would hide an outer outline. */
+.button:focus-visible {
+  outline-offset: -7px;
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) {
+  .button:hover {
+    background: var(--lime);
+    color: var(--ink);
+  }
+}
+
+/* Covers stay grey until the project is pointed at, focused or in front. */
+[data-cover] {
+  filter: grayscale(1);
+  transition: filter 300ms ease;
+}
+
+a:is(:focus-visible, [aria-current], [data-current]) [data-cover],
+dialog [data-cover] {
+  filter: none;
+}
+
+@media (hover: hover) {
+  a:hover [data-cover] {
+    filter: none;
+  }
+}
+
+::view-transition-group(*) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-group(project-cover) {
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

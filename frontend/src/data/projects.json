@@ -1,0 +1,471 @@
+{
+  "frontend": [
+    {
+      "id": "Jb1XwaHKHcpTkjITT7qX",
+      "title": "Gestão de chaves PIX",
+      "creation_date": "2023-06-16",
+      "cover_image": "/assets/projects/frontend-projects/relirk_mp_pix.webp",
+      "cdn_url": "https://www.mercadopago.com.br/pix-keys/app/key-management",
+      "description": "<p>Experiência de Gestão de chaves PIX para o Mercado Pago</p> <p>Projeto estruturado com o uso de webview + ReactJS com arquitetura SSR.</p> <p>Utilização de Wrappers e APIs em NodeJS e Golang.</p>"
+    },
+    {
+      "id": "Bqu02H6nBWrq4O12ZARL",
+      "title": "Open Finance",
+      "creation_date": "2022-05-12",
+      "cover_image": "/assets/projects/frontend-projects/relirk_mp_opf.webp",
+      "cdn_url": "https://www.mercadopago.com.br/open-banking/app/consent-management",
+      "description": "<p>Primeira versão da experiência de Open Finance para o Mercado Pago</p> <p>Projeto estruturado com o uso de webview + ReactJS com arquitetura SSR.</p> <p>Utilização de Wrappers e APIs em NodeJS e Golang.</p>"
+    },
+    {
+      "id": "1d50c304-e651-43c2-94cb-1a4e07ff44fa",
+      "title": "Aluraflix",
+      "creation_date": "2020-07-30",
+      "cover_image": "/assets/projects/frontend-projects/relirk-imersao-alura-aluraflix.webp",
+      "github_url": "https://github.com/Relirk/imersao-react-aluraflix/tree/master",
+      "cdn_url": "https://imersao-react-aluraflix-git-master-relirk.vercel.app/",
+      "description": "<p>Projeto realizado durante a Imersão Alura de 2020 <br><br> A ideia do projeto foi criar uma plataforma de vídeos onde fosse possível assistir e fazer a gestão de conteúdo com a Vimeo API <br><br> Esse projeto foi super divertido de realizar não só pelo propósito, mas também porque fazia um bom tempo que eu não trabalhava com a Vimeo API, e como eu adoro a ideia de trabalhar e otimizar conteúdo de vídeo, isso foi um prato cheio para o aprendizado</p>"
+    },
+    {
+      "id": "MN9HYpRQQIpU0tiBHNyQ",
+      "title": "Go Barber Web",
+      "creation_date": "2020-02-23",
+      "cover_image": "/assets/projects/frontend-projects/relirk-gobarber.webp",
+      "github_url": "https://github.com/Relirk/gobarber",
+      "description": "<p>Projeto de conclusão do Bootcamp da Rocketseat 2019<br><br> O projeto consistia em criar um sistema de cadastro de clientes e agendamentos para a barbearia, foi criado um frontend em ReactJS, mobile em React Native e um backend em NodeJS + MongoDB. <br><br> O sistema permitia que o usuário cadastrasse um agendamento de corte, permitia o cadastro de usuários da barbearia, análise de horários disponíveis e consulta de agendamentos.</p>"
+    },
+    {
+      "id": "aFMH02dyseGthWEiw6nN",
+      "title": "Express Chat",
+      "creation_date": "2020-02-23",
+      "cover_image": "/assets/projects/frontend-projects/relirk-express-chat.webp",
+      "github_url": "https://github.com/Relirk/express-chat",
+      "description": "<p>Express chat<br><br> A ideia dessa aplicação foi criar uma plataforma de envio de mensagens com os conceitos de frontend disponibilizados pelo Express, onde ela foi inteiramente construída fazendo o uso do framework no NodeJs e da biblioteca Socket.IO</p>"
+    },
+    {
+      "id": "Eckfqcqc5kRgDGzCsRos",
+      "title": "Wildbeast",
+      "creation_date": "2020-02-10",
+      "cover_image": "/assets/projects/frontend-projects/relirk-wildbeast.webp",
+      "github_url": "https://github.com/Relirk/Origamid/tree/master/wildbeast",
+      "cdn_url": "http://relirk-wildbeast.surge.sh/",
+      "description": "<p>Projeto realizado durante os cursos de especialização da Origamid<br><br> Esse projeto é um template de site inteiramente feito com HTML5 e CSS fazendo o uso somente de técnicas de Grid Layout. <br><br> Sem sombra de dúvidas esse é um dos meus projetos favoritos realizados na Origamid, nele eu aprendi de forma consistente como utilizar técnicas que sempre estarão presentes no meu dia a dia, além é claro da estética do site que eu também gostei muito</p>"
+    },
+    {
+      "id": "d4NqbkTYZWoX7pXWbYXu",
+      "title": "Animais fantásticos",
+      "creation_date": "2020-02-08",
+      "cover_image": "/assets/projects/frontend-projects/relirk-animais-fantasticos.webp",
+      "github_url": "https://github.com/Relirk/Origamid/tree/master/animais-fantasticos",
+      "cdn_url": "http://relirk-fantastic-animals.surge.sh/",
+      "description": "<p>Projeto criado durante o curso de HTML com animações da Origamid<br><br> O conceito do projeto era criar um template de site estruturado com Javascript ES6, animações e fazendo o uso de configurações específicas de otimização com Webpack</p>"
+    },
+    {
+      "id": "DOyLlZrgPOPplDulbr6R",
+      "title": "Brafé 3",
+      "creation_date": "2020-02-03",
+      "cover_image": "/assets/projects/frontend-projects/relirk-brafe-3.webp",
+      "github_url": "https://github.com/Relirk/Origamid/tree/master/brafe-3",
+      "cdn_url": "http://relirk-brafe-3.surge.sh/",
+      "description": "<p>Projeto de aprendizado realizado durante os cursos da Origamid<br><br> Esse projeto é um template de aprendizado para o uso do framework Bootstrap 3 feito utilizando conceitos de Grid e Flexbox, a ideia é verificar o que foi alterado do Bootstrap 2 para essa nova versão, conhecer novos recursos e descobrir se ficou mais fácil ou mais difícil desenvolver um site responsivo utilizando o framework</p>"
+    },
+    {
+      "id": "D5MD4cABmfihnlGxZhyE",
+      "title": "Brafé 2",
+      "creation_date": "2020-02-02",
+      "cover_image": "/assets/projects/frontend-projects/relirk-brafe-2.webp",
+      "github_url": "https://github.com/Relirk/Origamid/tree/master/brafe-2",
+      "cdn_url": "http://relirk-brafe-2.surge.sh/",
+      "description": "<p>Projeto de aprendizado realizado durante os cursos da Origamid<br><br> Esse projeto é um template de aprendizado para o uso do framework Bootstrap 2 feito utilizando conceitos de Grid e Flexbox, a ideia é verificar o que foi alterado do Bootstrap 1 para essa nova versão, conhecer novos recursos e descobrir se ficou mais fácil ou mais difícil desenvolver um site responsivo utilizando o framework</p>"
+    },
+    {
+      "id": "JBt5ZBae3poz8i6ta9An",
+      "title": "Pipefy",
+      "creation_date": "2020-01-26",
+      "cover_image": "/assets/projects/frontend-projects/relirk-pipefy.webp",
+      "github_url": "https://github.com/Relirk/pipefy-clone-frontend",
+      "cdn_url": "http://relirk-pipefy.surge.sh/",
+      "description": "<p>Interface criada em um UI Clone da Rocketseat<br><br> O projeto consiste em recriar a tela de Kanban do Pipefy para estudo de drag and drop com ReactJS. Nesse projeto fizemos o uso de um arquivo local e uma fake API, o que na época achei mega interessante e útil para provar ideias de forma rápida e efetiva</p>"
+    },
+    {
+      "id": "6dKQKhMon1jsHkCXMoNP",
+      "title": "Star Wars Info",
+      "creation_date": "2019-11-29",
+      "cover_image": "/assets/projects/frontend-projects/relirk-swinfo.webp",
+      "github_url": "https://github.com/Relirk/relirk.swInfo",
+      "description": "<p>Site responsivo para o seminário de conhecimentos gerais sobre responsividade na RLK Studios<br><br> O conceito do seminário era criar uma aplicação web com uma api interna em um monorepo capaz de fazer uma busca na Star Wars API utilizando recursos do ReactJS e Local Storage a fim de exemplificar um site responsivo fazendo uso de abordagens mais avançadas</p>"
+    },
+    {
+      "id": "AnwKh8PKW2DFIotK8ARt",
+      "title": "Magalu Maps",
+      "creation_date": "2019-09-29",
+      "cover_image": "/assets/projects/frontend-projects/relirk-luizalabs.webp",
+      "github_url": "https://github.com/Relirk/luizalabs-challenge-cepMap-frontend",
+      "description": "<p>Ferramenta criada para o desafio da Magazine Luiza<br><br> O conceito do desafio era criar uma ferramenta de pesquisa de CEP e plotagem das informações e coordenadas no serviço do Google maps. <br><br> Um ponto bem legal desse mini projeto foi que escolhi utilizar uma biblioteca visual pronta, no caso o Material-UI, onde isso me ajudou não só a dar uma boa resposta no desafio como também a aprender algo novo</p>"
+    },
+    {
+      "id": "X0m2MnEAg6rb5lGnLKYQ",
+      "title": "FinanZero: O Melhor Buscador de Empréstimos",
+      "creation_date": "2019-09-01",
+      "cover_image": "/assets/projects/frontend-projects/relirk-finanzero.webp",
+      "cdn_url": "https://finanzero.com.br/",
+      "description": "<p>Site criado para a empresa FinanZero<br><br> Site Wordpress criado para a empresa FinanZero, um market place de serviços financeiros e empréstimos focado principalmente em ser um buscador de empréstimos online. <br><br> Aqui foram implementadas diversas técnicas de SEO e Analytics para garantir uma boa performance, controle de dados e busca orgânica.</p>"
+    },
+    {
+      "id": "dClfoX5nDH93AnQDSLE6",
+      "title": "Very Useful Tools to Remember",
+      "creation_date": "2019-06-21",
+      "cover_image": "/assets/projects/frontend-projects/relirk-bossabox.webp",
+      "github_url": "https://github.com/Relirk/bossabox-challenge-vuttr-frontend",
+      "description": "<p>Desafio Bossabox React<br><br> O desafio era criar uma ferramenta de pesquisa e associação de tags criada para o desafio de vaga da Bossabox, nesse desafio eu utilizei ReactJS e Material-UI. <br><br> De maneira geral a ferramenta permitia que o usuário cadastrasse uma ferramenta, agregasse uma descrição da mesma, criasse tags de referência e conseguisse buscar por conteúdo ou apenas pelas tags criadas</p>"
+    },
+    {
+      "id": "eIHCVz4vYc0AXSYvWMRU",
+      "title": "Upload Image Web",
+      "creation_date": "2019-06-20",
+      "cover_image": "/assets/projects/frontend-projects/relirk-upload-image.webp",
+      "github_url": "https://github.com/Relirk/upload-project-frontend",
+      "description": "<p>Projeto de upload de imagens<br><br> A ideia era criar uma aplicação que fizesse upload de arquivos no Amazon S3 (já desativado), possuísse um frontend para a inserção e visualização dos históricos de imagens com hospedagem no Heroku e sincronização na web</p>"
+    },
+    {
+      "id": "X4tXjZo9wvosZIogEzHg",
+      "title": "Instagram Web",
+      "creation_date": "2019-06-18",
+      "cover_image": "/assets/projects/frontend-projects/relirk-instagram.webp",
+      "github_url": "https://github.com/Relirk/instagram-clone-frontend",
+      "description": "<p>Aplicação fake do Instagram<br><br> Aplicação criada utilizando uma estrutura ReactJS, serviços do Amazon S3 (já desativado) para upload de fotos e fluxo de deploy através da plataforma do Heroku</p>"
+    },
+    {
+      "id": "oNiV7OjA9KHWi1dEpssd",
+      "title": "Flexblog",
+      "creation_date": "2019-02-15",
+      "cover_image": "/assets/projects/frontend-projects/relirk-flexblog.webp",
+      "github_url": "https://github.com/Relirk/Origamid/tree/master/flexblog",
+      "cdn_url": "http://relirk-flexblog.surge.sh/",
+      "description": "<p>Projeto de aprendizado realizado durante os cursos da Origamid<br><br> A ideia era criar um template de site responsivo com a temática de um blog genérico construído inteiramente com HTML5 e recursos do flexbox</p>"
+    },
+    {
+      "id": "FKyuaJE7R3h9sDAUkVyu",
+      "title": "DynAd - Soluções em Adserver e mídia programática",
+      "creation_date": "2019-02-10",
+      "cover_image": "/assets/projects/frontend-projects/relirk-dynad.webp",
+      "description": "<p>Landing Page criada durante o período de serviço na empresa UOL - Universo Online para o UOL AD Lab<br><br> Na época desse projeto eu trabalhava como desenvolvedor backend e me ofereceram um projeto frontend porque na área de AD eu era uma das poucas pessoas com conhecimento para atuar no projeto. <br><br> A ideia geral era simples e criamos uma Landing Page para a Dynad, que é uma empresa da UOL que oferece serviços de Adserver e mídia programática para grandes e médias empresas. Foi o meu primeiro trabalho utilizando um projeto frontend legado com um novo layout de UX, achei super divertido e pude elevar meu conhecimento sobre jQuery e PHP moderno na época</p>"
+    },
+    {
+      "id": "GF5gmchMe9cECgale5uC",
+      "title": "Bikcraft",
+      "creation_date": "2019-02-08",
+      "cover_image": "/assets/projects/frontend-projects/relirk-bikcraft.webp",
+      "github_url": "https://github.com/Relirk/Origamid/tree/master/bikcraft",
+      "cdn_url": "http://relirk-bikcraft.surge.sh/",
+      "description": "<p>Template responsivo criado durante o curso para criar sites para uma marca específica na Origamid<br><br> A ideia consiste em criar um site responsivo para portfólio de um cliente, utilizando CSS3, HTML5, jQuery, Modernizr e integração com Google Analytics a fim de trabalhar com métricas e performance dos dados do cliente </p>"
+    },
+    {
+      "id": "jzaEqwEMk7BIpzHz1edd",
+      "title": "Brafé 1",
+      "creation_date": "2019-02-01",
+      "cover_image": "/assets/projects/frontend-projects/relirk-brafe-1.webp",
+      "github_url": "https://github.com/Relirk/Origamid/tree/master/brafe-1",
+      "cdn_url": "http://relirk-brafe-1.surge.sh/",
+      "description": "<p>Projeto de aprendizado realizado durante os cursos da Origamid<br><br> Esse projeto é um template de aprendizado para o uso do framework Bootstrap 1 feito utilizando conceitos de Grid e Flexbox, a ideia é conhecer novos recursos e descobrir como é desenvolver um site responsivo utilizando o framework</p>"
+    },
+    {
+      "id": "uC2RSbsb2J7SPFJqfMcm",
+      "title": "Rest",
+      "creation_date": "2019-01-13",
+      "cover_image": "/assets/projects/frontend-projects/relirk-rest.webp",
+      "github_url": "https://github.com/Relirk/Origamid/tree/master/rest",
+      "cdn_url": "http://relirk-rest.surge.sh/",
+      "description": "<p>Projeto de aprendizado realizado durante os cursos da Origamid<br><br> A ideia era criar um template de cardápio de restaurantes para aplicação de estudos de Tipografia avançada</p>"
+    },
+    {
+      "id": "MESMlXyzT9pGpwOSxnco",
+      "title": "Twitter",
+      "creation_date": "2018-06-04",
+      "cover_image": "/assets/projects/frontend-projects/relirk-twitter.webp",
+      "github_url": "https://github.com/Relirk/twitter-clone-frontend",
+      "cdn_url": "http://relirk-twitter.surge.sh/",
+      "description": "<p>Clonagem da interface do Twitter<br><br> A ideia era clonar a interface inteira da home do Twitter apenas fazendo o uso de Flexbox e HTML, utilizei a linha de comando do http-server para subir o servidor local e validar o projeto</p>"
+    },
+    {
+      "id": "JaXl5grFzBMzZcWNwSNo",
+      "title": "Netflix",
+      "creation_date": "2018-01-30",
+      "cover_image": "/assets/projects/frontend-projects/relirk-netflix.webp",
+      "github_url": "https://github.com/Relirk/netflix-clone-frontend",
+      "cdn_url": "http://relirk-netflix.surge.sh/",
+      "description": "<p>Clonagem da interface da Netflix<br><br> Este projeto é um clone front-end simplificado da home da Netflix. Foi criado com ReactJS, Webpack, Lodash e CSS (Grid e Flexbox). Ele usa o MovieDB API para procurar filmes e exibir detalhes quando o usuário interage com ele.</p>"
+    },
+    {
+      "id": "4h9JMWN5yWNT5urckMFN",
+      "title": "MKP Market Place",
+      "creation_date": "2017-06-01",
+      "cover_image": "/assets/projects/frontend-projects/relirk-marketplace-usjt.webp",
+      "github_url": "https://github.com/GitHubMarketPlace/Hotsite",
+      "cdn_url": "https://relirk-marketplace-hotsite-usjt.surge.sh/",
+      "description": "<p>Hotsite para apresentação do projeto final da graduação de bacharelado da USJT<br><br> A ideia inicial do projeto, era criar um hotsite simples e direto para exemplificar o propósito do aplicativo desenvolvido para o projeto de conclusão de curso e como funcionaria através da visão de um possível comprador ou usuário.<br><br> Foi um projeto muito divertido e rápido de desenvolver e acredito que exemplifica bem o conceito de Hotsite.</p>"
+    },
+    {
+      "id": "P3QVHoDdpxBTPgKX9avB",
+      "title": "Naturally Bizarre",
+      "creation_date": "2017-02-07",
+      "cover_image": "/assets/projects/frontend-projects/relirk-naturally-bizarre.webp",
+      "github_url": "https://github.com/Relirk/naturally-bizarre",
+      "cdn_url": "http://relirk-naturally-bizarre.surge.sh/",
+      "description": "<p>Projeto realizado com inspiração no trabalho do Luiz Bizarro<br><br> Experimentos baseados na série The Nature of Code, de Daniel Shiffman, projeto realizado inteiramente com pré-processadores e canvas</p>"
+    }
+  ],
+  "backend": [
+    {
+      "id": "I5y2NMPDJozi29TLe4mC",
+      "title": "Go Barber API",
+      "creation_date": "2020-02-23",
+      "cover_image": "/assets/projects/backend-projects/relirk-gobarber-api.webp",
+      "github_url": "https://github.com/Relirk/gobarber",
+      "description": "<p>Projeto de conclusão do Bootcamp da Rocketseat 2019<br><br> O projeto consistia em criar um sistema de cadastro de clientes e agendamentos para a barbearia, foi criado um frontend em ReactJS, mobile em React Native e um backend em NodeJS + MongoDB. <br><br> O sistema permitia que o usuário cadastrasse um agendamento de corte, permitia o cadastro de usuários da barbearia, análise de horários disponíveis e consulta de agendamentos.</p>"
+    },
+    {
+      "id": "E0lG5jP6fKJpWT4Do8yZ",
+      "title": "NodeJS Spider",
+      "creation_date": "2019-10-29",
+      "cover_image": "/assets/projects/backend-projects/relirk-node-movie-spider.webp",
+      "github_url": "https://github.com/Relirk/movies-webcrawler-spider",
+      "description": "<p>Projeto de spider com NodeJS e Cheerio que captura todos os filmes com melhor classificação no site da IMDb<br><br> A ideia do projeto é aprender funcionalidades avançadas e libs novas do NodeJS, o recurso de spider pega todas as melhores classificações do IMDb e plota em um arquivo .txt local na máquina do usuário que pode ser usado para fins de métrica, avaliações, relatórios e podendo ser utilizado em diversas outras aplicações</p>"
+    },
+    {
+      "id": "xdSpkx6qTvo5uOvFlEjL",
+      "title": "Upload Image API",
+      "creation_date": "2019-06-20",
+      "cover_image": "/assets/projects/backend-projects/relirk-upload-image-api.webp",
+      "github_url": "https://github.com/Relirk/upload-project-backend",
+      "description": "<p>Projeto de upload de imagens<br><br> A ideia era criar uma aplicação que fizesse upload de arquivos no Amazon S3 (já desativado), possuísse um frontend para a inserção e visualização dos históricos de imagens com hospedagem no Heroku e sincronização na web</p>"
+    },
+    {
+      "id": "vyodkZTahj1kNJEcykI8",
+      "title": "Instagram API",
+      "creation_date": "2019-06-18",
+      "cover_image": "/assets/projects/backend-projects/relirk-instagram-api.webp",
+      "github_url": "https://github.com/Relirk/instagram-clone-backend",
+      "description": "<p>Aplicação fake do Instagram<br><br> Aplicação criada utilizando uma estrutura ReactJS, serviços do Amazon S3 (já desativado) para upload de fotos e fluxo de deploy através da plataforma do Heroku</p>"
+    },
+    {
+      "id": "VeXvd5gtNMEJS4Cj4Lgp",
+      "title": "Parse Dashboard",
+      "creation_date": "2019-05-15",
+      "cover_image": "/assets/projects/backend-projects/relirk-parse-dashboard.webp",
+      "github_url": "https://github.com/Relirk/relirk-parse-dashboard",
+      "description": "<p>Parse Dashboard<br><br> O projeto consiste na criação de um dashboard do Parse SDK alimentado por uma extensão do MongoDB e hospedado pelo Heroku. <br><br> Criei esse projeto com o intuito de aprender a como configurar uma sdk do parse de ponta a ponta após o Facebook ter deixado ela como open source</p>"
+    }
+  ],
+  "mobile": [
+    {
+      "id": "r8jFKWZoGPaAm6cFYs9f",
+      "title": "Gestão de chaves PIX",
+      "creation_date": "2023-06-16",
+      "cover_image": "/assets/projects/mobile-projects/relirk_mp_pix_mobile.webp",
+      "google_play_url": "https://play.google.com/store/apps/details?id=com.mercadopago.wallet&hl=en&gl=BR",
+      "apple_store_url": "https://apps.apple.com/br/app/mercado-pago-banco-digital/id925436649",
+      "description": "<p>Experiência de Gestão de chaves PIX para o Mercado Pago</p> <p>Projeto estruturado com o uso de webview + ReactJS com arquitetura SSR.</p> <p>Utilização de Wrappers e APIs em NodeJS e Golang.</p>"
+    },
+    {
+      "id": "gKltsRSVPYD29G1rA415",
+      "title": "Área PIX",
+      "creation_date": "2023-06-16",
+      "cover_image": "/assets/projects/mobile-projects/relirk_mp_area_pix_mobile.webp",
+      "cover_focus": 0.365,
+      "google_play_url": "https://play.google.com/store/apps/details?id=com.mercadopago.wallet&hl=en&gl=BR",
+      "apple_store_url": "https://apps.apple.com/br/app/mercado-pago-banco-digital/id925436649",
+      "description": "<p>Área de gestão para PIX, basicamente serve como um painel que gerencia todas as funcionalidades de PIX dentro do Mercado Pago, facilitando o seu acesso ao usuário.</p> <p>Projeto estruturado com o uso de Wrappers em NodeJS servindo o conteúdo de forma dinâmica para aplicações nativas Android e iOS</p> <p>Utilização de Wrappers e APIs em NodeJS e Golang.</p>"
+    },
+    {
+      "id": "w2oPcwxCo318W1U5VMEn",
+      "title": "Open Finance",
+      "creation_date": "2022-05-12",
+      "cover_image": "/assets/projects/mobile-projects/relirk_mp_opf_mobile.webp",
+      "google_play_url": "https://play.google.com/store/apps/details?id=com.mercadopago.wallet&hl=en&gl=BR",
+      "apple_store_url": "https://apps.apple.com/br/app/mercado-pago-banco-digital/id925436649",
+      "description": "<p>Primeira versão da experiência de Open Finance para o Mercado Pago</p> <p>Projeto estruturado com o uso de webview + ReactJS com arquitetura SSR.</p> <p>Utilização de Wrappers e APIs em NodeJS e Golang.</p>"
+    },
+    {
+      "id": "GvTAAMIDJ9WiBDvkbFeL",
+      "title": "Pokedex",
+      "creation_date": "2020-09-18",
+      "cover_image": "/assets/projects/mobile-projects/relirk-android-pokemon.webp",
+      "github_url": "https://github.com/Relirk/fiap-android-pokedex",
+      "description": "<p>Aplicativo que simula uma pokédex de Pokémon.<br><br> Nesse projeto, eu utilizei a API open source do Pokémon e fiz pequenas edições para manipular o controle de detalhe e atributos dos pokémons. <br><br> O objetivo principal foi o estudo de web services e aprender a melhor forma de realizar testes no Android. Esse trabalho foi realizado na disciplina de Android da FIAP ministrada em Agosto/Setembro de 2020</p>"
+    },
+    {
+      "id": "Ks5LtnwNkalLoab4o63I",
+      "title": "Lembrete de compras",
+      "creation_date": "2020-09-15",
+      "cover_image": "/assets/projects/mobile-projects/relirk-android-lembrete-de-compras.webp",
+      "cover_focus": 0.228,
+      "github_url": "https://github.com/Relirk/fiap-android-lembretedecompras",
+      "description": "<p>Aplicativo de lista de compras, permite que o usuário adicione itens e gerencie os itens da maneira que achar mais conveniente. <br><br>O aplicativo utiliza de recursos nativos de armazenamento local para persistir a lista e garantir uma melhor performance. Esse trabalho foi realizado na disciplina de Android da FIAP ministrada em Agosto/Setembro de 2020</p>"
+    },
+    {
+      "id": "C8YolYBdBkdLiCBc93wk",
+      "title": "Ping-pong X",
+      "creation_date": "2020-09-01",
+      "cover_image": "/assets/projects/mobile-projects/relirk-android-pingpongx.webp",
+      "github_url": "https://github.com/Relirk/fiap-android-pingpongx",
+      "description": "<p>App de simulação de partidas (ilustrado o cenário de uma partida de tênis de mesa), aplicação de múltiplas técnicas de intent | Disciplina de Android da FIAP ministrada em Agosto/Setembro de 2020</p>"
+    },
+    {
+      "id": "ISN2GVWtiCT8yHGgxF8A",
+      "title": "Cálculo de IMC",
+      "creation_date": "2020-08-27",
+      "cover_image": "/assets/projects/mobile-projects/relirk-android-imc.webp",
+      "github_url": "https://github.com/Relirk/fiap-android-imc",
+      "description": "<p>Aplicativo que tem como objetivo calcular o IMC com base no peso e na altura informados pelo usuário. <br><br> Esse trabalho foi realizado na disciplina de Android da FIAP ministrada em Agosto/Setembro de 2020</p>"
+    },
+    {
+      "id": "zg0ysyhI3mEVU6R9MFPb",
+      "title": "Appiadas",
+      "creation_date": "2020-08-27",
+      "cover_image": "/assets/projects/mobile-projects/relirk-android-appiadas.webp",
+      "github_url": "https://github.com/Relirk/fiap-android-appiadas",
+      "description": "<p>Aplicativo que gera diversos tipos de piadas de forma aleatória (Serve muito bem para quem é tiozão). Disciplina de Android da FIAP ministrada em Agosto/Setembro de 2020</p>"
+    },
+    {
+      "id": "Wzg9HRa5kStlDSTnxn4V",
+      "title": "Uber Clone",
+      "creation_date": "2020-07-26",
+      "cover_image": "/assets/projects/mobile-projects/relirk-uber-mobile.webp",
+      "github_url": "https://github.com/Relirk/uber-clone-mobile",
+      "description": "<p>Clone da interface de trajeto da Uber feito com React Native e animações. <br><br> Este trabalho foi baseado no estudo realizado pela Rocketseat através do vídeo 'Clonando interface do Uber com React Native'.</p>"
+    },
+    {
+      "id": "ZgNkOKSGaD2X6mFHiKnI",
+      "title": "Github Repo Offline",
+      "creation_date": "2020-07-26",
+      "cover_image": "/assets/projects/mobile-projects/relirk-realm-react-native.webp",
+      "github_url": "https://github.com/Relirk/github-repo-realmdb",
+      "description": "<p>Aplicação React Native utilizando armazenamento offline pelo Realm DB e consumo de repositórios da API do Github <br><br> Este trabalho foi baseado no estudo realizado pela Rocketseat através do vídeo 'React Native + RealmDB: APP do zero + API do Github'.</p>"
+    },
+    {
+      "id": "3rcG28ZPcLaT2L4h978U",
+      "title": "Go Barber App",
+      "creation_date": "2020-02-23",
+      "cover_image": "/assets/projects/mobile-projects/relirk-gobarber-mobile.webp",
+      "github_url": "https://github.com/Relirk/gobarber",
+      "description": "<p>Projeto de conclusão do Bootcamp da Rocketseat 2019<br><br> O projeto consistia em criar um sistema de cadastro de clientes e agendamentos para a barbearia, foi criado um frontend em ReactJS, mobile em React Native e um backend em NodeJS + MongoDB. <br><br> O sistema permitia que o usuário cadastrasse um agendamento de corte, permitia o cadastro de usuários da barbearia, análise de horários disponíveis e consulta de agendamentos.</p>"
+    },
+    {
+      "id": "VLns5yyk4QAMVvwt76q1",
+      "title": "Nubank App",
+      "creation_date": "2020-02-23",
+      "cover_image": "/assets/projects/mobile-projects/relirk-nubank-mobile.webp",
+      "cover_focus": 0.31,
+      "github_url": "https://github.com/Relirk/nubank-clone-mobile",
+      "description": "<p>Clone da interface inicial do Nubank feito com React Native e animações. <br><br> Este trabalho foi baseado no estudo realizado pela Rocketseat através do vídeo 'Clonando interface do Nubank (+ ANIMAÇÕES) com React Native'.</p>"
+    },
+    {
+      "id": "AOxDAJn2ORjF7MbkB3Db",
+      "title": "Waybee Driver",
+      "creation_date": "2019-09-24",
+      "cover_image": "/assets/projects/mobile-projects/relirk-waybee-driver.webp",
+      "description": "<p>O Waybee Driver é um aplicativo desenvolvido para melhorar e qualificar todo o processo do transporte escolar. Com recursos modernos e inteligentes, ele traz ferramentas que auxiliam o trabalho dos motoristas e trazem mais segurança para as crianças e suas famílias.<br><br> Recursos para o motorista: <ul><li>Roteirização automática e flexível, que pode ser alterada pelo motorista sempre que necessário;</li> <li>Integração com Waze;</li> <li>Otimização de tempo no trajeto;</li> <li>Comunicação automática com os pais e alunos, informando os momentos de embarque e desembarque;</li> <li>Comunicação personalizada com as famílias, informando imprevistos ou novidades;</li> <li>Recebimento das mensalidades pelo aplicativo;</li><li>Plataforma de benefícios.</li></ul></p>"
+    },
+    {
+      "id": "p5cSo1oP3BisUpVZp2L1",
+      "title": "Waybee Student",
+      "creation_date": "2019-09-24",
+      "cover_image": "/assets/projects/mobile-projects/relirk-waybee-student.webp",
+      "google_play_url": "https://play.google.com/store/apps/details?id=com.waybee.apps.student&hl=pt_BR&gl=US",
+      "apple_store_url": "https://apps.apple.com/br/app/waybee-student/id1418549753",
+      "description": "<p>Waybee Student é uma poderosa ferramenta que conecta pais, alunos e escola, oferecendo recursos inteligentes e modernos que facilitam o acompanhamento da vida escolar.<br><br> Recursos para alunos: <ul><li>Visualização de notas e avaliações;</li> <li>Horário de aulas;</li> <li>Agenda e calendário;</li> <li>Visualização de comunicados e notícias da escola;</li> <li>Acompanhamento das faltas.</li></ul></p>"
+    },
+    {
+      "id": "Q8vDqivjgBHi49TM0QPS",
+      "title": "Vaptfood - Food Truck",
+      "creation_date": "2018-03-19",
+      "cover_image": "/assets/projects/mobile-projects/relirk-vaptfood-food-truck.webp",
+      "description": "<p>Aplicativo para compra e delivery de alimentos de food trucks em feiras organizadas <br><br> Esta versão do app é destinada ao vendedor do Food Truck</p>"
+    },
+    {
+      "id": "FwDHbtOOLOzGSVaWJ69e",
+      "title": "Vaptfood",
+      "creation_date": "2018-03-18",
+      "cover_image": "/assets/projects/mobile-projects/relirk-vaptfood.webp",
+      "description": "<p>Aplicativo para compra e delivery de alimentos de food trucks em feiras organizadas <br><br> Esta versão do app é destinada ao comprador/usuário comum como comprador</p>"
+    },
+    {
+      "id": "a8fkDtQTQq0Vp0RNw9nN",
+      "title": "MKP MarketPlace",
+      "creation_date": "2017-06",
+      "cover_image": "/assets/projects/mobile-projects/relirk-android-marketplace-usjt.webp",
+      "github_url": "https://github.com/GitHubMarketPlace/MarketPlace",
+      "description": "<p>O MarketPlace é o aplicativo que foi utilizado como meu projeto de conclusão de curso para o bacharelado em Ciência da Computação na USJT. <br><br> Ele é um aplicativo Android focado totalmente em dar a melhor alternativa de compra para todo e qualquer tipo de usuário utilizando-se de algoritmos de recomendação e IA para criar uma boa base de escolhas com base no seu perfil.</p>"
+    },
+    {
+      "id": "d3b82jplMCxryehW3XY7",
+      "title": "Concreserv",
+      "creation_date": "2016/2019",
+      "cover_image": "/assets/projects/mobile-projects/relirk-concreserv.webp",
+      "description": "<p>Aplicativo desenvolvido sob demanda, para envio, prospecção e manejo de propostas para venda de concreto da empresa Concreserv</p>"
+    },
+    {
+      "id": "mfHKSSHF3EtGWIUA5awR",
+      "title": "Colégio Bandeirantes",
+      "creation_date": "2017-12",
+      "cover_image": "/assets/projects/mobile-projects/relirk-colegio-bandeirantes.webp",
+      "google_play_url": "https://play.google.com/store/apps/details?id=br.net.colband.apps.colegiobandeirantes&hl=pt_BR&gl=US",
+      "apple_store_url": "https://apps.apple.com/br/app/col%C3%A9gio-bandeirantes/id1067461270",
+      "description": "<p>Após começarem a migração do aplicativo antigo para um modelo híbrido utilizando ReactJS, fui chamado a participar do desenvolvimento da primeira versão do app.</p>"
+    }
+  ],
+  "game": [
+    {
+      "id": "4Z9qP9iaU5ZjOBzfDyST",
+      "title": "Flappy Bird Clone",
+      "creation_date": "2024-03-13",
+      "cover_image": "/assets/projects/game-projects/relirk_flappy_bird_clone.webp",
+      "cover_focus": 0.386,
+      "apk_download": "/download/flappy-bird.apk",
+      "description": "<p>Projeto realizado como forma de estudo de jogos em Android<br><br> A ideia era realizar uma pequena cópia do antigo app Flappy Bird<br><br> As features desenvolvidas foram: <ul><li>Salto do personagem;</li> <li>Tela de menu inicial;</li> <li>Sistema de pontuação;</li> <li>Play/Pause durante a partida;</li> <li>Sistema de medalhas (bronze, prata, ouro e platina);</li><li>Animações customizadas.</li></ul></p>"
+    },
+    {
+      "id": "YAxoPTzRaKvYl1uh93ae",
+      "title": "Top Down 2D Game",
+      "creation_date": "2024-02",
+      "cover_image": "/assets/projects/game-projects/relirk-top-down-2d-game.webp",
+      "cdn_url": "https://relirk-top-down-2d-game.surge.sh/",
+      "description": "<p>Projeto realizado durante o curso Start Gamedev da empresa Crie seus jogos.<br><br> Durante o curso aprendemos a desenvolver algumas mecânicas para um jogo top down 2D, sendo elas: Tilesets, personagem, NPCs, sistema de crafting, sistema de farm, sistema de plantação, HUDs, sistema de pesca, sistema de construção, combate e sonorização.<br><br> Como features adicionais tomei a liberdade de acrescentar novas funcionalidades ao projeto, como: <ul><li>Barra de vida dinâmica e sistema de vida para o personagem;</li> <li>2 novas opções de ferramentas (picareta e espada);</li> <li>Balanceamento de dano para armas diferentes;</li> <li>Avançar diálogo através de tecla e não por clique na interface;</li> <li>Novo sistema de mineração.</li></ul></p>"
+    },
+    {
+      "id": "dACgM2TJmowg107yuJJf",
+      "title": "Metroidvania Platform 2D Game",
+      "creation_date": "2024-03",
+      "cover_image": "/assets/projects/game-projects/relirk_metroidvania_platform_2d_game.webp",
+      "cover_focus": 0.72,
+      "cdn_url": "https://relirk-metroidvania-platform-2d-game.surge.sh/",
+      "description": "<p>Jogo de plataforma 2D em pixel art, no estilo metroidvania, feito em Unity. Um herói encapuzado explora uma caverna de vários níveis, recolhe moedas e abre caminho entre inimigos e portas de pedra.</p><ul><li>Menu inicial com opções;</li><li>Vida em corações e contador de moedas;</li><li>Inimigos diferentes, como slimes e goblins;</li><li>Blocos, placas no chão e portas de pedra no cenário;</li><li>Fases montadas com tilesets.</li></ul>"
+    },
+    {
+      "id": "3tDXuksbCS5OoBOIVzP5",
+      "title": "Platformer 2D Game",
+      "creation_date": "2024-02",
+      "cover_image": "/assets/projects/game-projects/relirk-platformer-2d-game.webp",
+      "cover_focus": 0.36,
+      "cdn_url": "https://relirk-platformer-2d-game.surge.sh/",
+      "description": "<p>Jogo de plataforma 2D em pixel art, feito em Unity. Uma maçã atravessa a floresta pulando entre caixas e buracos, recolhe moedas e enfrenta outros vegetais, como uma cenoura mal-encarada.</p><ul><li>Barra de vida e contador de moedas;</li><li>Inimigos no caminho;</li><li>Caixas e plataformas para alcançar as moedas;</li><li>Cenário em camadas, montado com tilesets.</li></ul>"
+    },
+    {
+      "id": "8LfjieZQhleSWubyQaZL",
+      "title": "Infinity Runner",
+      "creation_date": "2024-03",
+      "cover_image": "/assets/projects/game-projects/relirk_infinity_runner.webp",
+      "cover_focus": 0.282,
+      "cdn_url": "https://relirk-infinity-runner.surge.sh/",
+      "description": "<p>Corrida infinita em 2D, feita em Unity e pensada para o celular na horizontal. O personagem corre sem parar, pula de uma plataforma a outra e atira nos foguetes que vêm na direção dele.</p><ul><li>Plataformas e inimigos que aparecem durante a corrida;</li><li>Botões na tela para pular e atirar;</li><li>Fundo em camadas com paralaxe;</li><li>Tela de início.</li></ul>"
+    },
+    {
+      "id": "s0dIMruzkl4VZQLWFCoy",
+      "title": "Hyper Casual Mobile Game",
+      "creation_date": "2024-03",
+      "cover_image": "/assets/projects/game-projects/relirk_hyper_casual_mobile_game.webp",
+      "cover_focus": 0.256,
+      "description": "<p>Jogo hiper casual para celular, com partidas curtas e visual minimalista. Uma bolinha desliza por uma barra enquanto quadrados caem: os azuis valem ponto e os brancos encerram a partida.</p><ul><li>Controle simples, para jogar com um dedo;</li><li>Pontuação em destaque na tela;</li><li>Recomeço imediato depois de perder.</li></ul>"
+    }
+  ]
+}

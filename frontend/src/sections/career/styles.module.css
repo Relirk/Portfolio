@@ -1,0 +1,123 @@
+.section {
+  padding: 4rem 0 calc(var(--cut) + 6rem);
+  /* Skips layout and paint until the section is near the screen */
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 110rem;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: end;
+  gap: 2rem 4rem;
+  max-width: 110rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.intro p {
+  max-width: 48ch;
+  font-size: 1.25rem;
+}
+
+.heading {
+  font-size: clamp(3rem, 9vw, 10rem);
+}
+
+.jobs {
+  margin-top: 4rem;
+  border-top: 2px solid var(--ink);
+}
+
+.job {
+  position: relative;
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 3fr) minmax(0, 2fr);
+  align-items: center;
+  gap: 0.5rem 2rem;
+  padding: 1.5rem max(var(--gutter), calc((100% - 110rem) / 2 + var(--gutter)));
+  /* Not "hidden": that would make each row the scroller its animations follow. */
+  overflow: clip;
+  border-bottom: 2px solid var(--ink);
+}
+
+/* A darker band sweeps across each job as it crosses the screen. */
+.job::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--paper-dim);
+  transform: scaleX(0);
+}
+
+.job > * {
+  position: relative;
+}
+
+.period {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.company {
+  font-size: clamp(2.5rem, 7vw, 7.5rem);
+  overflow-wrap: break-word;
+}
+
+.summary strong {
+  display: block;
+  font-size: 1.2rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .job::before {
+      animation: sweep linear both;
+      animation-timeline: view();
+      animation-range: cover 36% cover 64%;
+    }
+
+    .company {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes sweep {
+  0% {
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+  42% {
+    transform: scaleX(1);
+    transform-origin: 0 50%;
+  }
+  58% {
+    transform: scaleX(1);
+    transform-origin: 100% 50%;
+  }
+  100% {
+    transform: scaleX(0);
+    transform-origin: 100% 50%;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(3rem);
+  }
+  to {
+    transform: translateX(-1rem);
+  }
+}
+
+@media (max-width: 60rem) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .job {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
