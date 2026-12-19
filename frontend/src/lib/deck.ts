@@ -1,4 +1,5 @@
 import { listenToDrag } from "./drag";
+import { frameDelta } from "./frame";
 
 // Drives the 3D card carousel. React renders the cards once; this moves them
 // with transforms only and stops its loop as soon as the deck is at rest.
@@ -67,7 +68,7 @@ export function createDeck({ stage, progress, first, still, onSelect }: Options)
   }
 
   function tick(now: number) {
-    const delta = Math.min((now - last) / 1000, 1 / 30);
+    const delta = frameDelta(now, last);
     last = now;
     if (dragFrom === null) {
       velocity += ((target - position) * 130 - velocity * 19) * delta;

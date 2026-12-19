@@ -1,4 +1,5 @@
 import { listenToDrag } from "./drag";
+import { frameDelta } from "./frame";
 
 // Endless movement shared by the ring and the curved walls: it runs on its own,
 // speeds up with the page scroll, follows a drag and stops on keyboard focus.
@@ -37,7 +38,7 @@ export function createFlow({ area, speed, launch = speed, pitch, count, render }
   let scroll = 0;
 
   function tick(now: number) {
-    const delta = Math.min((now - last) / 1000, 1 / 30);
+    const delta = frameDelta(now, last);
     last = now;
     const scrolled = window.scrollY - scroll;
     scroll = window.scrollY;

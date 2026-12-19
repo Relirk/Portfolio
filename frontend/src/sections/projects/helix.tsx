@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { categories, projects } from "@/data/projects";
 import type { VoxelItem } from "@/lib/voxel-stage";
+import { frameDelta } from "@/lib/frame";
 import Card from "./card";
 import Heading from "./heading";
 import styles from "./helix.module.css";
@@ -41,7 +42,7 @@ export default function Helix() {
     const range = () => track.offsetHeight - window.innerHeight;
 
     function tick(now: number) {
-      const delta = Math.min((now - last) / 1000, 1 / 30);
+      const delta = frameDelta(now, last);
       last = now;
       const passed = -track.getBoundingClientRect().top / range();
       const target = Math.min(Math.max(passed, 0), 1) * lastIndex;
