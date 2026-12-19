@@ -73,51 +73,7 @@
 }
 
 .body {
-  display: grid;
-  gap: 1.25rem;
   padding: 1rem 2rem 2rem;
-}
-
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1rem;
-  font-weight: 600;
-}
-
-.meta span + span {
-  font-weight: 400;
-}
-
-.sprite {
-  height: 1.75rem;
-  padding: 0.3rem;
-  border-radius: 0.4rem;
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.description {
-  max-width: 68ch;
-}
-
-.description ul {
-  display: grid;
-  gap: 0.35rem;
-  margin-top: 0.5rem;
-  padding-left: 1.2rem;
-  list-style: square;
-}
-
-.description p + p {
-  margin-top: 0.75rem;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
 }
 
 .close {
@@ -164,9 +120,5 @@
 
   .body {
     padding: 1rem 1.25rem 1.5rem;
-  }
-
-  .actions > * {
-    flex: 1 1 100%;
   }
 }

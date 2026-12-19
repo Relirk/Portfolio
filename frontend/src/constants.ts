@@ -1,4 +1,4 @@
-export const siteUrl = "https://portifolio-nextjs-4ab5d.web.app";
+export const siteUrl = "https://franciscoolvera.com";
 
 export const cvUrl = "/assets/cv/cv-folvera.pdf";
 
@@ -18,3 +18,15 @@ export const contacts = [
   },
   { label: "GitHub", detail: "Relirk", href: "https://github.com/Relirk" },
 ];
+
+/** Structured data about the author, for search engines. */
+export const person = {
+  "@type": "Person",
+  "@id": `${siteUrl}/#person`,
+  name: "Francisco Olvera",
+  url: siteUrl,
+  image: `${siteUrl}/assets/og.jpg`,
+  jobTitle: ["Game designer", "Software Technical Leader"],
+  worksFor: { "@type": "Organization", name: "Itaú Unibanco" },
+  sameAs: ["https://www.linkedin.com/in/francisco-olvera-relirk", "https://github.com/Relirk"],
+};

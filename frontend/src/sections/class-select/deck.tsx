@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import Cover from "@/components/cover";
 import PixelSprite from "@/components/pixel-sprite";
-import type { CategoryInfo, Project } from "@/data/projects";
+import Preview from "@/components/preview";
+import { projectPath, type CategoryInfo, type Project } from "@/data/projects";
 import { formatYear } from "@/lib/date";
 import { createDeck, type Deck as DeckControls } from "@/lib/deck";
 import { openProject } from "@/lib/project-url";
@@ -64,7 +65,7 @@ export default function Deck({ category, projects }: Props) {
             data-card={index}
             data-slide={index}
             className={styles.card}
-            href={`#id-${project.id}`}
+            href={projectPath(project)}
             aria-label={project.title}
             aria-current={index === selected || undefined}
             tabIndex={index === selected ? 0 : -1}
@@ -84,6 +85,7 @@ export default function Deck({ category, projects }: Props) {
               {Math.abs(index - selected) < 5 && (
                 <Cover project={project} sizes="(max-width: 44rem) 20rem, 52rem" className={styles.cover} />
               )}
+              {index === selected && <Preview project={project} className={styles.cover} />}
               <span className={styles.spine}>
                 <PixelSprite className={styles.spine_sprite} name={category.sprite} flat />
                 <span>{category.label}</span>

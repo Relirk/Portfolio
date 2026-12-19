@@ -12,11 +12,16 @@ type Props = {
 // Share of the picture that stays visible in the upright cards.
 const CROP = 0.4;
 
+/** Keeps the main subject in view when the picture is cut to an upright card. */
+export function coverPosition({ cover_focus = 0.5 }: Project) {
+  const focus = (cover_focus - CROP / 2) / (1 - CROP);
+  return `${Math.round(Math.min(Math.max(focus, 0), 1) * 100)}% 50%`;
+}
+
 /** Project cover in two widths; "npm run thumbs" creates the small one. */
 export default function Cover({ project, sizes, alt = "", className, eager }: Props) {
   const large = project.cover_image;
   const small = large.replace(/\.webp$/, "-640.webp");
-  const focus = ((project.cover_focus ?? 0.5) - CROP / 2) / (1 - CROP);
   return (
     <img
       data-cover
@@ -25,7 +30,7 @@ export default function Cover({ project, sizes, alt = "", className, eager }: Pr
       srcSet={`${small} 640w, ${large} 1200w`}
       sizes={sizes}
       alt={alt}
-      style={{ objectPosition: `${Math.round(Math.min(Math.max(focus, 0), 1) * 100)}% 50%` }}
+      style={{ objectPosition: coverPosition(project) }}
       width={1200}
       height={675}
       loading={eager ? "eager" : "lazy"}

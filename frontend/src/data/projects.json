@@ -430,7 +430,8 @@
       "creation_date": "2024-02",
       "cover_image": "/assets/projects/game-projects/relirk-top-down-2d-game.webp",
       "cdn_url": "https://relirk-top-down-2d-game.surge.sh/",
-      "description": "<p>Projeto realizado durante o curso Start Gamedev da empresa Crie seus jogos.<br><br> Durante o curso aprendemos a desenvolver algumas mecânicas para um jogo top down 2D, sendo elas: Tilesets, personagem, NPCs, sistema de crafting, sistema de farm, sistema de plantação, HUDs, sistema de pesca, sistema de construção, combate e sonorização.<br><br> Como features adicionais tomei a liberdade de acrescentar novas funcionalidades ao projeto, como: <ul><li>Barra de vida dinâmica e sistema de vida para o personagem;</li> <li>2 novas opções de ferramentas (picareta e espada);</li> <li>Balanceamento de dano para armas diferentes;</li> <li>Avançar diálogo através de tecla e não por clique na interface;</li> <li>Novo sistema de mineração.</li></ul></p>"
+      "description": "<p>Projeto realizado durante o curso Start Gamedev da empresa Crie seus jogos.<br><br> Durante o curso aprendemos a desenvolver algumas mecânicas para um jogo top down 2D, sendo elas: Tilesets, personagem, NPCs, sistema de crafting, sistema de farm, sistema de plantação, HUDs, sistema de pesca, sistema de construção, combate e sonorização.<br><br> Como features adicionais tomei a liberdade de acrescentar novas funcionalidades ao projeto, como: <ul><li>Barra de vida dinâmica e sistema de vida para o personagem;</li> <li>2 novas opções de ferramentas (picareta e espada);</li> <li>Balanceamento de dano para armas diferentes;</li> <li>Avançar diálogo através de tecla e não por clique na interface;</li> <li>Novo sistema de mineração.</li></ul></p>",
+      "preview": "/assets/previews/top-down.webm"
     },
     {
       "id": "dACgM2TJmowg107yuJJf",
@@ -439,7 +440,8 @@
       "cover_image": "/assets/projects/game-projects/relirk_metroidvania_platform_2d_game.webp",
       "cover_focus": 0.72,
       "cdn_url": "https://relirk-metroidvania-platform-2d-game.surge.sh/",
-      "description": "<p>Jogo de plataforma 2D em pixel art, no estilo metroidvania, feito em Unity. Um herói encapuzado explora uma caverna de vários níveis, recolhe moedas e abre caminho entre inimigos e portas de pedra.</p><ul><li>Menu inicial com opções;</li><li>Vida em corações e contador de moedas;</li><li>Inimigos diferentes, como slimes e goblins;</li><li>Blocos, placas no chão e portas de pedra no cenário;</li><li>Fases montadas com tilesets.</li></ul>"
+      "description": "<p>Jogo de plataforma 2D em pixel art, no estilo metroidvania, feito em Unity. Um herói encapuzado explora uma caverna de vários níveis, recolhe moedas e abre caminho entre inimigos e portas de pedra.</p><ul><li>Menu inicial com opções;</li><li>Vida em corações e contador de moedas;</li><li>Inimigos diferentes, como slimes e goblins;</li><li>Blocos, placas no chão e portas de pedra no cenário;</li><li>Fases montadas com tilesets.</li></ul>",
+      "preview": "/assets/previews/metroidvania.webm"
     },
     {
       "id": "3tDXuksbCS5OoBOIVzP5",
@@ -448,7 +450,8 @@
       "cover_image": "/assets/projects/game-projects/relirk-platformer-2d-game.webp",
       "cover_focus": 0.36,
       "cdn_url": "https://relirk-platformer-2d-game.surge.sh/",
-      "description": "<p>Jogo de plataforma 2D em pixel art, feito em Unity. Uma maçã atravessa a floresta pulando entre caixas e buracos, recolhe moedas e enfrenta outros vegetais, como uma cenoura mal-encarada.</p><ul><li>Barra de vida e contador de moedas;</li><li>Inimigos no caminho;</li><li>Caixas e plataformas para alcançar as moedas;</li><li>Cenário em camadas, montado com tilesets.</li></ul>"
+      "description": "<p>Jogo de plataforma 2D em pixel art, feito em Unity. Uma maçã atravessa a floresta pulando entre caixas e buracos, recolhe moedas e enfrenta outros vegetais, como uma cenoura mal-encarada.</p><ul><li>Barra de vida e contador de moedas;</li><li>Inimigos no caminho;</li><li>Caixas e plataformas para alcançar as moedas;</li><li>Cenário em camadas, montado com tilesets.</li></ul>",
+      "preview": "/assets/previews/platformer.webm"
     },
     {
       "id": "8LfjieZQhleSWubyQaZL",
@@ -457,7 +460,8 @@
       "cover_image": "/assets/projects/game-projects/relirk_infinity_runner.webp",
       "cover_focus": 0.282,
       "cdn_url": "https://relirk-infinity-runner.surge.sh/",
-      "description": "<p>Corrida infinita em 2D, feita em Unity e pensada para o celular na horizontal. O personagem corre sem parar, pula de uma plataforma a outra e atira nos foguetes que vêm na direção dele.</p><ul><li>Plataformas e inimigos que aparecem durante a corrida;</li><li>Botões na tela para pular e atirar;</li><li>Fundo em camadas com paralaxe;</li><li>Tela de início.</li></ul>"
+      "description": "<p>Corrida infinita em 2D, feita em Unity e pensada para o celular na horizontal. O personagem corre sem parar, pula de uma plataforma a outra e atira nos foguetes que vêm na direção dele.</p><ul><li>Plataformas e inimigos que aparecem durante a corrida;</li><li>Botões na tela para pular e atirar;</li><li>Fundo em camadas com paralaxe;</li><li>Tela de início.</li></ul>",
+      "preview": "/assets/previews/runner.webm"
     },
     {
       "id": "s0dIMruzkl4VZQLWFCoy",

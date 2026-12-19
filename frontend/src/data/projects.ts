@@ -9,6 +9,8 @@ export type Project = {
   cover_image: string;
   /** Where the main subject is, from 0 (left) to 1 (right); the middle when absent */
   cover_focus?: number;
+  /** Short muted clip of the project running, shown over the cover */
+  preview?: string;
   /** YYYY-MM-DD, YYYY-MM when the day is not known, or YYYY/YYYY for a period */
   creation_date?: string;
   /** Trusted HTML, written by hand in projects.json */
@@ -69,3 +71,29 @@ export const categoryOf = new Map(
 );
 
 export const allProjects = categories.flatMap(({ id }) => projects[id]);
+
+function slugify(title: string) {
+  return title
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+const slugs = new Map<string, string>();
+for (const project of allProjects) {
+  const slug = slugify(project.title);
+  // The same title in two categories: the second one carries its category.
+  const taken = [...slugs.values()].includes(slug);
+  slugs.set(project.id, taken ? `${slug}-${categoryOf.get(project.id)!.id}` : slug);
+}
+
+export const slugOf = (project: Project) => slugs.get(project.id)!;
+
+/** Address of the project's own page. */
+export const projectPath = (project: Project) => `/projects/${slugOf(project)}`;
+
+/** Picture for link previews, created by "npm run thumbs". */
+export const shareImage = (project: Project) =>
+  project.cover_image.replace(/\.webp$/, "-og.jpg");

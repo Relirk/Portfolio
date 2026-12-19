@@ -144,7 +144,8 @@ canvas {
 }
 
 a:is(:focus-visible, [aria-current], [data-current]) [data-cover],
-dialog [data-cover] {
+dialog [data-cover],
+[data-colour] [data-cover] {
   filter: none;
 }
 

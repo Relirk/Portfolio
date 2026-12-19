@@ -2,9 +2,9 @@
 
 import { useLayoutEffect, useRef } from "react";
 import Cover from "@/components/cover";
-import PixelSprite from "@/components/pixel-sprite";
-import { allProjects, categoryOf, type Project } from "@/data/projects";
-import { formatDate } from "@/lib/date";
+import Preview from "@/components/preview";
+import ProjectDetails from "@/components/project-details";
+import { allProjects, projectPath, type Project } from "@/data/projects";
 import { closeProject, useProjectHash } from "@/lib/project-url";
 import styles from "./styles.module.css";
 
@@ -16,19 +16,11 @@ export default function ProjectModal() {
 
 function Dialog({ project }: { project: Project }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const category = categoryOf.get(project.id)!;
 
   // Opens before the next paint, so the view transition captures it open.
   useLayoutEffect(() => {
     dialogRef.current?.showModal();
   }, []);
-
-  const links = [
-    { label: category.id === "game" ? "Jogar online" : "Ver online", href: project.cdn_url },
-    { label: "Play Store", href: project.google_play_url },
-    { label: "App Store", href: project.apple_store_url },
-    { label: "Código no GitHub", href: project.github_url },
-  ];
 
   return (
     <dialog
@@ -50,40 +42,18 @@ function Dialog({ project }: { project: Project }) {
             alt={`Tela do projeto ${project.title}`}
             eager
           />
+          <Preview project={project} controls />
           <h2 id="modal-title" className={styles.title}>
             {project.title}
           </h2>
         </div>
 
         <div className={styles.body}>
-          <p className={styles.meta}>
-            <PixelSprite className={styles.sprite} name={category.sprite} flat />
-            <span>{category.label}</span>
-            {project.creation_date && <span>{formatDate(project.creation_date)}</span>}
-          </p>
-
-          {project.description && (
-            <div
-              className={styles.description}
-              dangerouslySetInnerHTML={{ __html: project.description }}
-            />
-          )}
-
-          <div className={styles.actions}>
-            {links.map(
-              ({ label, href }) =>
-                href && (
-                  <a key={label} className="button" href={href} target="_blank">
-                    {label}
-                  </a>
-                ),
-            )}
-            {project.apk_download && (
-              <a className="button" href={project.apk_download} download>
-                Baixar o APK
-              </a>
-            )}
-          </div>
+          <ProjectDetails project={project}>
+            <a className="button button-quiet" href={projectPath(project)}>
+              Página do projeto
+            </a>
+          </ProjectDetails>
         </div>
       </div>
 

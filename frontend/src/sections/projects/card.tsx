@@ -2,7 +2,8 @@
 
 import Cover from "@/components/cover";
 import PixelSprite from "@/components/pixel-sprite";
-import { categoryOf, type Project } from "@/data/projects";
+import Preview from "@/components/preview";
+import { categoryOf, projectPath, type Project } from "@/data/projects";
 import { formatMonth } from "@/lib/date";
 import { openProject } from "@/lib/project-url";
 import styles from "./card.module.css";
@@ -24,12 +25,13 @@ export default function Card({ project, index, sizes, className = "", twoSided, 
       data-card={index}
       className={`${styles.card} ${className}`}
       style={{ "--i": index } as React.CSSProperties}
-      href={`#id-${project.id}`}
+      href={projectPath(project)}
       draggable={false}
       onClick={(event) => openProject(event, project)}
     >
       <span className={styles.front} data-front>
         <Cover className={styles.cover} project={project} sizes={sizes} eager={eager} />
+        <Preview project={project} />
         <span className={styles.name} data-name>
           {project.title}
           {project.creation_date && (
