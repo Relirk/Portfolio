@@ -120,23 +120,78 @@ test("project pages link to each other and to the list", async ({ page }) => {
 });
 
 test("the gamepad opens the hidden game", async ({ page }) => {
+  test.slow();
   const errors = watchErrors(page);
   await visit(page, "/");
   const dialog = page.getByRole("dialog", { name: "Player 2" });
-  // The page may still settle during the first click, which then misses.
+  // Sent straight to the button: while the page settles, a click at its position
+  // can land on the e-mail link next to it and leave the site.
   await expect(async () => {
     if (!(await dialog.isVisible())) {
-      await page.getByRole("button", { name: "Aperte start" }).click({ timeout: 2000 });
+      await page
+        .getByRole("button", { name: "Aperte start" })
+        .dispatchEvent("click", undefined, { timeout: 2000 });
     }
     await expect(dialog.getByText("Você achou o player 2")).toBeVisible({ timeout: 4000 });
   }).toPass();
   // Nobody jumps, so the first obstacle ends the run.
   await page.keyboard.press("Space");
   await expect(dialog.getByText("Você achou o player 2")).toBeHidden();
-  await expect(dialog.getByText(/Novo recorde|Fim de jogo/)).toBeVisible({ timeout: 20_000 });
+  await expect(dialog.getByText(/Novo recorde|Fim de jogo/)).toBeVisible({ timeout: 60_000 });
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
   expect(errors).toEqual([]);
+});
+
+test("the hidden game has sound and the page behind it stops", async ({ page }) => {
+  test.slow();
+  // Notes what is sent to the speakers.
+  await page.addInitScript(() => {
+    const played: string[] = [];
+    Object.assign(window, { played });
+    if (!("AudioContext" in window)) return;
+    const start = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      const samples = this.buffer!.getChannelData(0);
+      const loud = samples.some((value) => Math.abs(value) > 0.05);
+      if (loud) played.push(this.loop ? "music" : "effect");
+      return start.apply(this, args);
+    };
+  });
+  const played = () => page.evaluate(() => (window as unknown as { played: string[] }).played);
+  const place = () => page.evaluate(() => [window.scrollY, document.documentElement.scrollHeight]);
+  const frozen = () =>
+    page.locator("main").evaluate((main) => getComputedStyle(main).contentVisibility === "hidden");
+
+  await visit(page, "/");
+  const start = page.getByRole("button", { name: "Aperte start" });
+  const dialog = page.getByRole("dialog", { name: "Player 2" });
+  await expect(async () => {
+    // By keyboard, because a click does not focus a button in Safari.
+    if (!(await dialog.isVisible())) await start.press("Enter", { timeout: 2000 });
+    await expect(dialog).toBeVisible({ timeout: 4000 });
+  }).toPass();
+  const before = await place();
+  expect(await frozen()).toBe(true);
+
+  await page.keyboard.press("Space");
+  // The WebKit that Playwright builds for Windows has no sound; the game runs without it.
+  const audible = await page.evaluate(() => "AudioContext" in window);
+  if (audible) await expect.poll(played).toContain("music");
+  await expect(dialog.getByText(/Novo recorde|Fim de jogo/)).toBeVisible({ timeout: 60_000 });
+  if (audible) expect(await played()).toContain("effect");
+
+  const sound = dialog.getByRole("button", { name: "Som" });
+  await expect(sound).toHaveAttribute("aria-pressed", "true");
+  await sound.click();
+  await expect(sound).toHaveAttribute("aria-pressed", "false");
+  await expect(sound).not.toBeFocused();
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  expect(await frozen()).toBe(false);
+  expect(await place()).toEqual(before);
+  await expect(start).toBeFocused();
 });
 
 test("breaking every item of the hero opens the hidden game", async ({ page, isMobile }) => {

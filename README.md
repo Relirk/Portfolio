@@ -61,11 +61,12 @@ Campos obrigatórios: `id` (único), `title` e `cover_image`. Opcionais: `cover_
 | Física do carrossel da home            | `lib/deck.ts`                                  |
 | Página de cada projeto                 | `app/projects/[slug]/page.tsx`                 |
 | Jogo escondido: regras e tela          | `lib/runner.ts` e `components/arcade/`         |
+| Jogo escondido: música e efeitos       | `lib/chiptune.ts` (notas) e `lib/sound.ts`     |
 | Página de projetos, uma seção por arquivo | `sections/projects/`                        |
 | Movimento contínuo do anel e das filas | `lib/flow.ts` e `lib/drag.ts`                  |
 
 Um desenho novo em `lib/sprites.ts` vira ícone e objeto 3D sem mais nenhum passo: cada letra é um pixel da paleta.
 
-O jogo escondido abre ao clicar no controle do rodapé ou ao quebrar os seis itens 3D do topo da home.
+O jogo escondido abre ao clicar no controle do rodapé ou ao quebrar os seis itens 3D do topo da home. A música e os efeitos são gerados por código, sem arquivos de áudio; o botão de som ou a tecla M desliga tudo, e a escolha fica salva.
 
 As animações respeitam a opção "reduzir movimento" do sistema.

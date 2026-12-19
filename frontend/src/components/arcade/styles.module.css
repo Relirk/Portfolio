@@ -62,7 +62,8 @@
   transform: scale(0.8);
 }
 
-.close {
+.close,
+.sound {
   min-height: 3rem;
   padding: 0.5rem 1.25rem;
   border: 2px solid currentColor;
@@ -74,12 +75,22 @@
   cursor: pointer;
 }
 
-.close:focus-visible {
+.sound {
+  padding: 0.5rem 0.9rem;
+}
+
+.sound svg {
+  height: 1.25rem;
+}
+
+.close:focus-visible,
+.sound:focus-visible {
   outline-color: var(--lime);
 }
 
 @media (hover: hover) {
-  .close:hover {
+  .close:hover,
+  .sound:hover {
     border-color: var(--lime);
     background: var(--lime);
     color: var(--ink);
@@ -144,7 +155,8 @@
 
 @media (max-width: 40rem) {
   .bar {
-    gap: 0.5rem 1rem;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
   }
 
   .title {
@@ -152,6 +164,13 @@
   }
 
   .score {
+    gap: 0.5rem;
     margin: 0 auto 0 0;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  .close {
+    padding: 0.5rem 0.9rem;
   }
 }
