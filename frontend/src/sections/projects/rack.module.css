@@ -1,0 +1,145 @@
+.section {
+  position: relative;
+  margin-top: calc(var(--cut) * -1);
+  padding: calc(var(--cut) + 4rem) 0 calc(var(--cut) + 6rem);
+  background: var(--ink);
+  color: var(--paper);
+  clip-path: polygon(0 0, 100% var(--cut), 100% 100%, 0 100%);
+}
+
+.rack {
+  max-width: 104rem;
+  margin: 3rem auto 0;
+  padding-inline: var(--gutter);
+}
+
+.unit {
+  --panel: var(--paper);
+  --text: var(--ink);
+  --light: var(--ink);
+  --holes: rgb(18 20 28 / 0.14);
+  position: sticky;
+  top: calc(6rem + var(--i) * 1.1rem);
+  margin-bottom: 2rem;
+  perspective: 80rem;
+}
+
+.unit:nth-child(even) {
+  --panel: #2a2e3d;
+  --text: var(--paper);
+  --light: var(--lime);
+  --holes: rgb(255 255 255 / 0.1);
+}
+
+.slab {
+  height: clamp(20rem, 62svh, 36rem);
+  transform-origin: 50% 0;
+}
+
+.card {
+  position: relative;
+  height: 100%;
+}
+
+.card [data-front] {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  background: var(--panel);
+}
+
+.card [data-name] {
+  position: relative;
+  order: -1;
+  display: grid;
+  align-content: start;
+  padding: 2rem;
+  /* Ventilation holes, fading out behind the name */
+  background: linear-gradient(var(--panel) 35%, transparent 75%),
+    radial-gradient(circle, var(--holes) 0.28rem, transparent 0.32rem) 2rem 100% /
+    1.15rem 1.15rem;
+  background-clip: content-box;
+  color: var(--text);
+  font-size: clamp(2.25rem, 5.6vw, 6.5rem);
+  line-height: 0.88;
+  overflow-wrap: break-word;
+}
+
+.card [data-date] {
+  margin-top: 0.75rem;
+  font-size: 1.15rem;
+}
+
+/* Status lights */
+.card [data-name]::before {
+  content: "";
+  position: absolute;
+  bottom: 0.8rem;
+  left: 2rem;
+  width: 6rem;
+  height: 0.9rem;
+  background: linear-gradient(90deg, var(--light) 0 0.9rem, transparent 0) 0 0 / 1.7rem 100%;
+  animation: blink 1.4s steps(1) infinite;
+}
+
+@keyframes blink {
+  0% {
+    clip-path: inset(0 0 0 0);
+  }
+  30% {
+    clip-path: inset(0 1.7rem 0 0);
+  }
+  45% {
+    clip-path: inset(0 0 0 1.7rem);
+  }
+  75% {
+    clip-path: inset(0 3.4rem 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Each slab leans back while the next one slides over it. */
+    .rack {
+      view-timeline: --rack;
+    }
+
+    .unit:not(:last-child) .slab {
+      animation: lean linear both;
+      animation-timeline: --rack;
+      animation-range: contain calc(var(--i) * 28%) contain calc((var(--i) + 1) * 28%);
+    }
+
+    .unit {
+      animation: slide linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@keyframes lean {
+  to {
+    transform: scale(0.9) rotateX(14deg);
+  }
+}
+
+@keyframes slide {
+  from {
+    transform: rotate(5deg);
+  }
+}
+
+@media (max-width: 48rem) {
+  .card [data-front] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .card [data-name] {
+    padding: 1.5rem 1.25rem 2.5rem;
+  }
+
+  .card [data-name]::before {
+    left: 1.25rem;
+  }
+}

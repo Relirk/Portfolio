@@ -1,0 +1,37 @@
+name: Deploy to Firebase Hosting on merge
+on:
+  push:
+    branches: [master]
+
+permissions:
+  checks: write
+  contents: read
+
+# A newer push waits for the deploy in progress, so the last one always wins.
+concurrency: live-site
+
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm test -- --project=chrome --project=android
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_PORTIFOLIO_NEXTJS_4AB5D }}
+          projectId: portifolio-nextjs-4ab5d
+          channelId: live
+          entryPoint: frontend

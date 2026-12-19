@@ -1,0 +1,111 @@
+.section {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: min(100svh, 60rem);
+  margin-top: calc(var(--cut) * -1);
+  padding: calc(var(--cut) + 4rem) var(--gutter) calc(var(--cut) + 4rem);
+  overflow: clip;
+  background: var(--ink);
+  clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%);
+  /* Skips layout and paint until the section is near the screen */
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 56rem;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  perspective: 90rem;
+}
+
+.plane {
+  position: absolute;
+  top: 50%;
+  left: 58%;
+  display: grid;
+  grid-template-columns: repeat(5, 20rem);
+  gap: 1.25rem;
+  transform: translate(-50%, -50%) rotateX(38deg) rotateY(-12deg) rotateZ(24deg);
+  transform-style: preserve-3d;
+}
+
+.column {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
+
+.cover {
+  width: 100%;
+  height: 13rem;
+  object-fit: cover;
+  border-radius: 1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .scene {
+      view-timeline: --wall;
+    }
+
+    .column {
+      animation: glide linear both;
+      animation-timeline: --wall;
+    }
+
+    .column:nth-child(even) {
+      animation-direction: reverse;
+    }
+  }
+}
+
+@keyframes glide {
+  from {
+    transform: translateY(-11rem);
+  }
+  to {
+    transform: translateY(11rem);
+  }
+}
+
+.card {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  width: min(100%, 36rem);
+  padding: 2.25rem;
+  background: var(--paper);
+  clip-path: polygon(
+    1.5rem 0,
+    100% 0,
+    100% calc(100% - 1.5rem),
+    calc(100% - 1.5rem) 100%,
+    0 100%,
+    0 1.5rem
+  );
+}
+
+.heading {
+  font-size: clamp(2.75rem, 6vw, 5.5rem);
+}
+
+@media (max-width: 60rem) {
+  .plane {
+    grid-template-columns: repeat(5, 13rem);
+    gap: 0.75rem;
+  }
+
+  .column {
+    gap: 0.75rem;
+  }
+
+  .cover {
+    height: 9rem;
+  }
+
+  .card {
+    padding: 1.5rem;
+  }
+}

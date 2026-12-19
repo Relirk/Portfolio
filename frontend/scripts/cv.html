@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Currículo de Francisco Olvera</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;700&family=Anybody:wdth,wght@72,900&display=block"
+    />
+    <style>
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      body {
+        color: #e9e9ec;
+        font: 400 10.4pt/1.42 "Albert Sans", sans-serif;
+      }
+
+      .page {
+        position: relative;
+        width: 210mm;
+        height: 297mm;
+        padding: 15mm 16mm;
+        overflow: hidden;
+        background: #12141c;
+        break-after: page;
+      }
+
+      .page:last-child {
+        break-after: auto;
+      }
+
+      /* Same stacking for all, so the text inside the PDF keeps the reading order. */
+      .page > * {
+        position: relative;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: "Anybody", sans-serif;
+        font-stretch: 72%;
+        font-weight: 900;
+        line-height: 0.95;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        font-size: 43pt;
+        line-height: 0.86;
+      }
+
+      h2 {
+        margin-bottom: 5mm;
+        font-size: 21pt;
+      }
+
+      h3 {
+        font-size: 15pt;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .top {
+        position: relative;
+        height: 62mm;
+        margin: -15mm -16mm 0;
+        padding: 17mm 16mm 0;
+        background: #e9e9ec;
+        color: #12141c;
+        clip-path: polygon(0 0, 100% 0, 100% calc(100% - 13mm), 0 100%);
+      }
+
+      .top img {
+        position: absolute;
+        right: 10mm;
+        bottom: 0;
+        height: 57mm;
+      }
+
+      .role {
+        margin-top: 3mm;
+        font-size: 12pt;
+        font-weight: 700;
+      }
+
+      .contacts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1mm 8mm;
+        margin: 5mm 0 8mm;
+        font-weight: 600;
+      }
+
+      .jobs {
+        display: grid;
+        gap: 5.4mm;
+      }
+
+      .job {
+        display: grid;
+        grid-template-columns: 27mm 1fr;
+        gap: 0 5mm;
+        break-inside: avoid;
+      }
+
+      .when {
+        padding-top: 0.6mm;
+        font-weight: 700;
+      }
+
+      .when.now {
+        justify-self: start;
+        align-self: start;
+        padding: 0.6mm 2mm;
+        background: #ccff00;
+        color: #12141c;
+      }
+
+      .title {
+        margin: 0.8mm 0;
+        font-weight: 700;
+      }
+
+      .tech {
+        margin-top: 0.8mm;
+        color: #a9adbd;
+        font-size: 9.6pt;
+      }
+
+      .block {
+        margin-top: 11mm;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="top">
+        <h1>Francisco<br />Olvera</h1>
+        <p class="role">Software Technical Leader e desenvolvedor multiplataforma</p>
+        <img src="../public/assets/francisco-760.webp" alt="" />
+      </header>
+
+      <div class="contacts">
+        <a href="https://api.whatsapp.com/send?phone=5511952367384">+55 11 95236-7384</a>
+        <a href="mailto:olverajunior2014@gmail.com">olverajunior2014@gmail.com</a>
+        <a href="https://franciscoolvera.com">franciscoolvera.com</a>
+        <a href="https://github.com/Relirk">github.com/Relirk</a>
+      </div>
+
+      <h2>Experiência</h2>
+      <div class="jobs">
+        <div class="job">
+          <p class="when now">Desde 2024</p>
+          <div>
+            <h3>Itaú Unibanco</h3>
+            <p class="title">Software Technical Leader</p>
+            <p>
+              Liderança técnica em Pessoas, na plataforma IUConecta. Antes, atuação em Microcrédito,
+              nos times de Comissão, Canal, Jornada e Vitrine, e nas estruturas de Consignado e
+              Empréstimos.
+            </p>
+          </div>
+        </div>
+        <div class="job">
+          <p class="when">2021 a 2024</p>
+          <div>
+            <h3>Mercado Livre</h3>
+            <p class="title">Senior Software Engineer</p>
+            <p>
+              Desenvolvimento de funcionalidades para PIX e da primeira versão de Open Finance para o
+              Mercado Pago.
+            </p>
+            <p class="tech">React, Go, Node.js, TypeScript</p>
+          </div>
+        </div>
+        <div class="job">
+          <p class="when">2020 a 2021</p>
+          <div>
+            <h3>FinanZero</h3>
+            <p class="title">Senior Full Stack Engineer</p>
+            <p>
+              Desenvolvimento das principais funcionalidades ligadas a serviços financeiros, landing
+              pages, aplicativos, APIs e serviços de notificação.
+            </p>
+            <p class="tech">React, Go, WordPress, AWS</p>
+          </div>
+        </div>
+        <div class="job">
+          <p class="when">2019 a 2020</p>
+          <div>
+            <h3>UOL</h3>
+            <p class="title">Senior Backend Engineer</p>
+            <p>
+              Pesquisa e desenvolvimento na UOL AdLab. Configuração de pixel counters, landing pages e
+              plataformas back-end focadas em grandes players.
+            </p>
+            <p class="tech">Java, Bootstrap, PHP, JavaScript</p>
+          </div>
+        </div>
+        <div class="job">
+          <p class="when">2018 a 2021</p>
+          <div>
+            <h3>RLK Studios</h3>
+            <p class="title">Cofundador e desenvolvedor</p>
+            <p>
+              Entrega de produtos sob demanda, desenvolvimento de arquitetura, layout, prototipação,
+              métricas e controle de qualidade.
+            </p>
+            <p class="tech">Node.js, React, JavaScript, AWS</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page">
+      <div class="jobs">
+        <div class="job">
+          <p class="when">2018 a 2019</p>
+          <div>
+            <h3>Waybee</h3>
+            <p class="title">Full Stack Developer</p>
+            <p>
+              Desenvolvimento de apps híbridos focados no ramo escolar, plataformas de controle
+              administrativo, landing pages e ferramentas de entrega de notificações.
+            </p>
+            <p class="tech">React, Node.js, Cordova, AWS</p>
+          </div>
+        </div>
+        <div class="job">
+          <p class="when">2016 a 2019</p>
+          <div>
+            <h3>Indigoway</h3>
+            <p class="title">Frontend Developer</p>
+            <p>
+              Desenvolvimento de aplicações e serviços web e mobile sob demanda. Implementação interna
+              de serviços e produtos criados pela empresa.
+            </p>
+            <p class="tech">JavaScript, React, PHP, Parse</p>
+          </div>
+        </div>
+        <div class="job">
+          <p class="when">2015 a 2016</p>
+          <div>
+            <h3>Bradesco Seguros</h3>
+            <p class="title">Frontend Developer</p>
+            <p>
+              Desenvolvimento de views e landing pages para a área de BI, Diretoria e Gestão. Geração
+              automatizada de relatórios e banco de dados.
+            </p>
+            <p class="tech">SQL Server, Qlik, JavaScript, HTML5</p>
+          </div>
+        </div>
+        <div class="job">
+          <p class="when">2013 a 2014</p>
+          <div>
+            <h3>Dactar Warzone</h3>
+            <p class="title">Unity Developer</p>
+            <p>
+              Design e prototipação de cenários, construção de tilesets, colisores e implementação de
+              animações.
+            </p>
+            <p class="tech">Unity, C#, JavaScript, HTML5</p>
+          </div>
+        </div>
+      </div>
+
+      <section class="block">
+        <h2>Formação</h2>
+        <div class="jobs">
+          <div class="job">
+            <p class="when">2024</p>
+            <div>
+              <h3>CSJ Academy</h3>
+              <p class="title">Técnico em desenvolvimento Unity</p>
+            </div>
+          </div>
+          <div class="job">
+            <p class="when">2019 a 2021</p>
+            <div>
+              <h3>FIAP</h3>
+              <p class="title">MBA em Mobile Development: apps, IoT, chatbots e virtual assistants</p>
+            </div>
+          </div>
+          <div class="job">
+            <p class="when">2016 a 2018</p>
+            <div>
+              <h3>Saga</h3>
+              <p class="title">Técnico em desenvolvimento de jogos, Play Game e Unreal Engine</p>
+            </div>
+          </div>
+          <div class="job">
+            <p class="when">2014 a 2018</p>
+            <div>
+              <h3>USJT</h3>
+              <p class="title">Bacharelado em Ciência da Computação</p>
+            </div>
+          </div>
+          <div class="job">
+            <p class="when">2013 a 2014</p>
+            <div>
+              <h3>Senai São Paulo</h3>
+              <p class="title">Técnico em Tecnologia da Informação</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

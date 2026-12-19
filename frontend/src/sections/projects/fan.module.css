@@ -1,0 +1,174 @@
+.section {
+  position: relative;
+  margin-top: calc(var(--cut) * -1);
+  padding: calc(var(--cut) + 4rem) 0 calc(var(--cut) + 4rem);
+  overflow: clip;
+  background: var(--paper);
+  clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%);
+}
+
+.hand {
+  --w: clamp(13rem, 20vw, 22rem);
+  position: relative;
+  height: calc(var(--w) * 1.95);
+  margin-top: -1rem;
+  perspective: 90rem;
+}
+
+.slot {
+  --from-centre: calc(var(--i) - (var(--n) - 1) / 2);
+  --spread: 1;
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  width: var(--w);
+  height: calc(var(--w) * 1.42);
+  margin-left: calc(var(--w) / -2);
+  /* Far below the cards, so they open like a hand of cards */
+  transform-origin: 50% 320%;
+  transform: rotate(calc(var(--from-centre) * 9.5deg * var(--spread)));
+  transition: transform 450ms var(--ease-out);
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 450ms var(--ease-out);
+}
+
+.card [data-front] {
+  border: 0.65rem solid var(--ink);
+  background: var(--ink);
+}
+
+/* Sheen */
+.card [data-front]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at calc(var(--x, 0.5) * 100%) calc(var(--y, 0.5) * 100%),
+    rgb(255 255 255 / 0.75),
+    transparent 55%
+  );
+  mix-blend-mode: overlay;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+}
+
+.card [data-name] {
+  padding: 0.9rem 0.6rem 0.4rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: clamp(1.05rem, 1.35vw, 1.6rem);
+}
+
+/* The next card covers the right side of each one. */
+@media (min-width: 60.01rem) {
+  .slot:not(:last-child) [data-name] {
+    padding-right: 42%;
+  }
+}
+
+.card img {
+  height: calc(100% - 4.5rem);
+}
+
+/* Without a pointer to reveal them, the covers show their colours right away. */
+@media (hover: none) {
+  .card [data-cover] {
+    filter: none;
+  }
+}
+
+/* A focused or pointed card comes out of the hand, upright. */
+.slot:focus-within {
+  z-index: 2;
+}
+
+.slot:focus-within .card {
+  transform: translateY(-3rem) scale(1.08);
+}
+
+@media (hover: hover) {
+  .slot:hover {
+    z-index: 3;
+  }
+
+  .slot:hover .card {
+    transform: translateY(-3.5rem) scale(1.12) rotateX(calc((0.5 - var(--y, 0.5)) * 22deg))
+      rotateY(calc((var(--x, 0.5) - 0.5) * 26deg));
+    transition-duration: 180ms;
+  }
+
+  .slot:hover [data-front]::after {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 60.01rem) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .hand {
+      view-timeline: --hand;
+    }
+
+    /* The hand opens as it enters the screen. */
+    .slot {
+      animation: deal linear both;
+      animation-timeline: --hand;
+      animation-range: entry 10% cover 48%;
+    }
+  }
+}
+
+@keyframes deal {
+  from {
+    transform: translateY(60%) rotate(calc(var(--from-centre) * 1.5deg - 24deg));
+  }
+}
+
+/* Small screens: the hand becomes a strip to swipe, still fanned. */
+@media (max-width: 60rem) {
+  .hand {
+    --w: 66vw;
+    display: flex;
+    gap: 0.5rem;
+    height: auto;
+    padding: 3rem calc((100vw - var(--w)) / 2) 2rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .slot {
+    position: relative;
+    top: auto;
+    left: auto;
+    flex: none;
+    margin: 0;
+    scroll-snap-align: center;
+    transform: none;
+    transform-origin: 50% 100%;
+  }
+
+  @supports (animation-timeline: view(inline)) {
+    .slot {
+      animation: swipe linear both;
+      animation-timeline: view(inline);
+    }
+  }
+}
+
+@keyframes swipe {
+  from {
+    transform: translateY(2rem) rotate(16deg) scale(0.86);
+  }
+  50% {
+    transform: none;
+  }
+  to {
+    transform: translateY(2rem) rotate(-16deg) scale(0.86);
+  }
+}

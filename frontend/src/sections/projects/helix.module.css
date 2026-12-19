@@ -1,0 +1,104 @@
+.section {
+  position: relative;
+  margin-top: calc(var(--cut) * -1);
+  padding: calc(var(--cut) + 4rem) 0 calc(var(--cut) + 2rem);
+  background: var(--paper);
+  clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%);
+}
+
+.current {
+  display: none;
+}
+
+.spiral {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 1rem;
+  padding: 2rem var(--gutter);
+}
+
+.card {
+  position: relative;
+  aspect-ratio: 3 / 4;
+}
+
+.card [data-front] {
+  border: 0.5rem solid var(--ink);
+  border-radius: 1.9rem;
+  background: var(--ink);
+}
+
+.card [data-back] {
+  border-color: rgb(18 20 28 / 0.12);
+  border-radius: 1.9rem;
+  background: var(--paper-dim);
+  color: rgb(18 20 28 / 0.22);
+}
+
+.card img {
+  height: calc(100% - 4.2rem);
+}
+
+.card [data-name] {
+  padding: 0.9rem 0.8rem 0.7rem;
+  background: var(--ink);
+  color: #fff;
+}
+
+.track[data-live] {
+  height: calc(100svh + var(--n) * 15svh);
+}
+
+.track[data-live] .stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+  perspective: 80rem;
+}
+
+/* Name of the card in front, behind the spiral */
+.track[data-live] .current {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  display: block;
+  width: 100%;
+  padding-inline: var(--gutter);
+  font: 900 clamp(4rem, 15vw, 17rem) / 0.82 var(--display);
+  font-stretch: 72%;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  translate: 0 -50%;
+  animation: stretch 420ms var(--ease-out);
+}
+
+@keyframes stretch {
+  from {
+    opacity: 0;
+    transform: scaleY(1.7);
+  }
+}
+
+.track[data-live] .spiral {
+  --w: clamp(11rem, 19vw, 19rem);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: 0;
+  height: 0;
+  padding: 0;
+  transform: translateZ(-18rem) rotateZ(8deg) rotateX(-6deg);
+  transform-style: preserve-3d;
+}
+
+.track[data-live] .card {
+  position: absolute;
+  top: calc(var(--w) * -0.667);
+  left: calc(var(--w) / -2);
+  width: var(--w);
+}

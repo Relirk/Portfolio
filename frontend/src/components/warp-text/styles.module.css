@@ -1,0 +1,37 @@
+.text {
+  /* Spaces between words come from this gap, as each word is a box. */
+  display: inline-flex;
+  flex-wrap: wrap;
+  column-gap: 0.22em;
+  row-gap: 0.18em;
+  justify-content: inherit;
+}
+
+.word {
+  display: inline-flex;
+}
+
+.letter {
+  display: inline-block;
+  transform: scaleY(calc(1 + var(--d) * 0.38));
+  text-shadow: 0 calc(var(--d) * 0.07em) calc(var(--d) * 0.06em)
+      color-mix(in srgb, currentColor calc(var(--d) * 26%), transparent),
+    0 calc(var(--d) * -0.07em) calc(var(--d) * 0.06em)
+      color-mix(in srgb, currentColor calc(var(--d) * 26%), transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .letter {
+      animation: warp linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 42%;
+    }
+  }
+}
+
+@keyframes warp {
+  from {
+    transform: scaleY(calc(1.25 + var(--d) * 2.1)) skewX(calc(var(--d) * -14deg));
+  }
+}

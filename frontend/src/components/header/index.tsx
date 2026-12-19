@@ -1,32 +1,29 @@
-import Link from 'next/link'
-import styles from './styles.module.css'
+import Link from "next/link";
+import styles from "./styles.module.css";
 
-const { 
-  header_component,
-  header_container,
-  header_link,
-  header_text,
-  other_menus,
-  other_link } = styles;
+const links = [
+  { href: "/projects", label: "Projetos" },
+  { href: "/#skills", label: "Skills" },
+  { href: "/#trajetoria", label: "Trajetória", wide: true },
+  { href: "/#contato", label: "Contato" },
+];
 
 export default function Header() {
   return (
-    <>
-      <header className={header_component}>
-        <div className={header_container}>
-          <Link className={header_link} href="/">
-            <h2 className={header_text}>
-              Portfólio
-            </h2>
-          </Link>
+    <header className={styles.header}>
+      <div className={styles.bar}>
+        <Link className={styles.logo} href="/">
+          Portfólio
+        </Link>
 
-          <div className={other_menus}>
-            <Link className={other_link} href="/">Sobre</Link>
-            <Link className={other_link} href="/projects">Projetos</Link>
-            <Link className={other_link} href="/skills">Skills</Link>
-          </div>
-        </div>
-      </header>
-    </>
-  )
+        <nav className={styles.menu} aria-label="Principal">
+          {links.map(({ href, label, wide }) => (
+            <Link key={href} className={wide ? styles.wide_link : styles.link} href={href}>
+              {label}
+            </Link>
+          ))}
+        </nav>
+      </div>
+    </header>
+  );
 }

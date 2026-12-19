@@ -1,0 +1,21 @@
+.page {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1.25rem;
+  min-height: 100svh;
+  padding: 6rem var(--gutter) 3rem;
+  background: var(--ink);
+  color: var(--paper);
+  text-align: center;
+}
+
+.stage {
+  width: min(100%, 32rem);
+  height: min(44svh, 24rem);
+}
+
+.title {
+  font-size: clamp(2.5rem, 9vw, 7rem);
+}

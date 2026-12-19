@@ -1,35 +1,35 @@
 {
-  "name": "frontend",
-  "version": "0.1.0",
+  "name": "portfolio",
+  "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=20.12.0"
+  },
   "scripts": {
-    "dev": "rm -rf .next && next dev",
+    "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "next lint",
-    "deploy": "firebase deploy"
+    "postbuild": "node scripts/fix-export-paths.mjs",
+    "preview": "npx serve out",
+    "thumbs": "node scripts/make-thumbs.mjs",
+    "cv": "node scripts/make-cv.mjs",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "playwright test",
+    "deploy": "npm run build && firebase deploy --only hosting"
   },
   "dependencies": {
-    "date-fns": "^3.3.1",
-    "embla-carousel": "^8.0.0-rc22",
-    "embla-carousel-class-names": "^8.0.0-rc22",
-    "embla-carousel-react": "^8.0.0-rc22",
-    "firebase": "^10.6.0",
-    "next": "14.1.0",
-    "react": "^18",
-    "react-dom": "^18",
-    "sharp": "^0.33.2",
-    "use-sound": "^4.0.1"
+    "next": "16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@rocketseat/eslint-config": "^2.2.2",
-    "@types/node": "^20",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
-    "eslint": "^8.56.0",
-    "eslint-config-next": "14.1.0",
-    "postcss": "^8",
-    "typescript": "^5",
-    "typescript-eslint": "^7.0.1"
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.5.3",
+    "sharp": "^0.35.6",
+    "typescript": "~6.0.0"
   }
 }

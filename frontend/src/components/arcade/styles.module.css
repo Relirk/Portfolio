@@ -1,0 +1,157 @@
+.arcade {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  border: none;
+  background: var(--ink);
+  color: var(--paper);
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.arcade[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.arcade::backdrop {
+  background: var(--ink);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 2rem;
+  padding: 1rem var(--gutter);
+}
+
+.title {
+  font-size: clamp(1.5rem, 4vw, 2.75rem);
+}
+
+.score {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-left: auto;
+}
+
+.score strong {
+  min-width: 2.5ch;
+  font: 900 clamp(1.5rem, 4vw, 2.75rem) / 1 var(--display);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.heart,
+.no_heart {
+  height: 1.5rem;
+  color: var(--lime);
+  transition: opacity 200ms ease, transform 300ms var(--ease-out);
+}
+
+.no_heart {
+  color: var(--paper);
+  opacity: 0.25;
+  transform: scale(0.8);
+}
+
+.close {
+  min-height: 3rem;
+  padding: 0.5rem 1.25rem;
+  border: 2px solid currentColor;
+  border-radius: 1.5rem;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.close:focus-visible {
+  outline-color: var(--lime);
+}
+
+@media (hover: hover) {
+  .close:hover {
+    border-color: var(--lime);
+    background: var(--lime);
+    color: var(--ink);
+  }
+}
+
+/* Same proportions on every screen, so the game is equally hard. */
+.stage {
+  container-type: size;
+  position: relative;
+  outline: none;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: min(100%, 75cqw);
+  margin: auto 0;
+}
+
+/* The floor is 30% of the canvas height below its centre. */
+.ground {
+  position: absolute;
+  top: calc(50% + min(100cqh, 75cqw) * 0.3);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.strip {
+  width: calc(100% + 96px);
+  height: 1.1rem;
+  background: linear-gradient(115deg, var(--ink) 30%, transparent 30.5%) 0 0 / 48px 100%;
+}
+
+.message {
+  position: absolute;
+  top: 6%;
+  right: var(--gutter);
+  left: var(--gutter);
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  text-align: center;
+  font-size: 1.15rem;
+  pointer-events: none;
+}
+
+.big {
+  font: 900 clamp(2rem, 7vw, 5.5rem) / 0.9 var(--display);
+  font-stretch: 78%;
+  text-transform: uppercase;
+}
+
+.keys {
+  color: var(--lime);
+  font-weight: 600;
+}
+
+@media (max-width: 40rem) {
+  .bar {
+    gap: 0.5rem 1rem;
+  }
+
+  .title {
+    display: none;
+  }
+
+  .score {
+    margin: 0 auto 0 0;
+  }
+}
