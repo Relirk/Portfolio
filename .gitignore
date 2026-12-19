@@ -19,3 +19,7 @@ firebase-debug.log
 *.pem
 npm-debug.log*
 .vercel
+
+# tests
+test-results/
+playwright-report/

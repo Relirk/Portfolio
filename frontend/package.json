@@ -11,10 +11,11 @@
     "postbuild": "node scripts/fix-export-paths.mjs",
     "preview": "npx serve out",
     "thumbs": "node scripts/make-thumbs.mjs",
+    "cv": "node scripts/make-cv.mjs",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
-    "deploy": "npm run build && firebase deploy --only hosting",
-    "cv": "node scripts/make-cv.mjs"
+    "test": "playwright test",
+    "deploy": "npm run build && firebase deploy --only hosting"
   },
   "dependencies": {
     "next": "16.5.3",
