@@ -13,12 +13,20 @@ function watchErrors(page: Page) {
   return errors;
 }
 
+/** Opens a page and waits until React answers clicks and keys on it. */
+async function visit(page: Page, route: string) {
+  await page.goto(route);
+  await page.waitForFunction(() =>
+    Object.keys(document.querySelector("main a")!).some((key) => key.startsWith("__reactProps")),
+  );
+}
+
 const routes = ["/", "/projects", projectPath(game)];
 
 for (const route of routes) {
   test(`${route} loads clean and fits the screen`, async ({ page }) => {
     const errors = watchErrors(page);
-    await page.goto(route);
+    await visit(page, route);
     await expect(page.locator("h1")).toBeVisible();
     for (const section of await page.locator("main section, footer").all()) {
       await section.scrollIntoViewIfNeeded();
@@ -32,7 +40,7 @@ for (const route of routes) {
 }
 
 test("a card opens the modal and Escape or back closes it", async ({ page }) => {
-  await page.goto("/projects");
+  await visit(page, "/projects");
   const card = page.locator("#game [data-card]").first();
   await card.focus();
   await page.keyboard.press("Enter");
@@ -53,7 +61,7 @@ test("a card opens the modal and Escape or back closes it", async ({ page }) => 
 
 test("every project opens from its address", async ({ page }) => {
   test.slow();
-  await page.goto(`/projects#id-${allProjects[0].id}`);
+  await visit(page, `/projects#id-${allProjects[0].id}`);
   await expect(page.getByRole("dialog")).toBeVisible();
   for (const { id, title } of allProjects) {
     await page.evaluate((hash) => {
@@ -65,8 +73,10 @@ test("every project opens from its address", async ({ page }) => {
 
 test("dragging the home deck changes the card and opens nothing", async ({ page, isMobile }) => {
   test.skip(isMobile, "Playwright has no touch drag");
-  await page.goto("/");
+  await visit(page, "/");
   const front = page.locator("[data-card][aria-current]");
+  // The deck answers once it has placed the cards.
+  await expect(front).toHaveAttribute("style", /transform/);
   await front.scrollIntoViewIfNeeded();
   const before = await front.getAttribute("data-card");
   const box = (await front.boundingBox())!;
@@ -80,8 +90,10 @@ test("dragging the home deck changes the card and opens nothing", async ({ page,
 });
 
 test("arrow keys walk through the home deck", async ({ page }) => {
-  await page.goto("/");
+  await visit(page, "/");
   const front = page.locator("[data-card][aria-current]");
+  // The deck answers once it has placed the cards.
+  await expect(front).toHaveAttribute("style", /transform/);
   await front.focus();
   await page.keyboard.press("ArrowRight");
   await expect(front).toHaveAttribute("data-card", "3");
@@ -91,7 +103,7 @@ test("arrow keys walk through the home deck", async ({ page }) => {
 test("the clip of a game plays in the modal and can be paused", async ({ page, browserName }) => {
   // The WebKit that Playwright builds for Windows has no video decoders.
   test.skip(browserName === "webkit" && process.platform === "win32");
-  await page.goto(`/projects#id-${game.id}`);
+  await visit(page, `/projects#id-${game.id}`);
   await page.getByRole("button", { name: "Pausar o vídeo" }).click();
   const time = () => page.locator("dialog video").evaluate((video: HTMLVideoElement) => video.currentTime);
   expect(await time()).toBeGreaterThan(0);
@@ -99,7 +111,7 @@ test("the clip of a game plays in the modal and can be paused", async ({ page, b
 });
 
 test("project pages link to each other and to the list", async ({ page }) => {
-  await page.goto(projectPath(projects.game[1]));
+  await visit(page, projectPath(projects.game[1]));
   await expect(page.locator("h1")).toContainText(projects.game[1].title);
   await page.getByRole("link", { name: /^Próximo/ }).click();
   await expect(page).toHaveURL(projectPath(projects.game[2]));
@@ -109,10 +121,15 @@ test("project pages link to each other and to the list", async ({ page }) => {
 
 test("the gamepad opens the hidden game", async ({ page }) => {
   const errors = watchErrors(page);
-  await page.goto("/");
-  await page.getByRole("button", { name: "Aperte start" }).click();
+  await visit(page, "/");
   const dialog = page.getByRole("dialog", { name: "Player 2" });
-  await expect(dialog.getByText("Você achou o player 2")).toBeVisible();
+  // The page may still settle during the first click, which then misses.
+  await expect(async () => {
+    if (!(await dialog.isVisible())) {
+      await page.getByRole("button", { name: "Aperte start" }).click({ timeout: 2000 });
+    }
+    await expect(dialog.getByText("Você achou o player 2")).toBeVisible({ timeout: 4000 });
+  }).toPass();
   // Nobody jumps, so the first obstacle ends the run.
   await page.keyboard.press("Space");
   await expect(dialog.getByText("Você achou o player 2")).toBeHidden();
@@ -125,7 +142,7 @@ test("the gamepad opens the hidden game", async ({ page }) => {
 test("breaking every item of the hero opens the hidden game", async ({ page, isMobile }) => {
   test.skip(isMobile, "the items are small and partly off screen");
   test.slow();
-  await page.goto("/");
+  await visit(page, "/");
   const dialog = page.getByRole("dialog", { name: "Player 2" });
   // The items orbit, so the clicks sweep the area until all of them broke.
   await expect(async () => {
@@ -148,7 +165,7 @@ test.describe("with reduced motion", () => {
   test.use({ contextOptions: { reducedMotion: "reduce" } });
 
   test("nothing moves on its own", async ({ page }) => {
-    await page.goto(`/projects#id-${game.id}`);
+    await visit(page, `/projects#id-${game.id}`);
     await expect(page.getByRole("button", { name: "Ver em movimento" })).toBeVisible();
     const running = () =>
       page.evaluate(
