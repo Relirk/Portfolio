@@ -19,6 +19,7 @@ export type Project = {
   cdn_url?: string;
   google_play_url?: string;
   apple_store_url?: string;
+  /** Full address outside the site: Firebase's free plan refuses a deploy with an APK in it */
   apk_download?: string;
 };
 
