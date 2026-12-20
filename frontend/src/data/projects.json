@@ -421,7 +421,7 @@
       "creation_date": "2024-03-13",
       "cover_image": "/assets/projects/game-projects/relirk_flappy_bird_clone.webp",
       "cover_focus": 0.386,
-      "apk_download": "/download/flappy-bird.apk",
+      "apk_download": "https://github.com/Relirk/Portfolio/raw/c43288a831d5827bfff8bc8da00fbcfc1922fa51/frontend/public/download/flappy-bird.apk",
       "description": "<p>Projeto realizado como forma de estudo de jogos em Android<br><br> A ideia era realizar uma pequena cópia do antigo app Flappy Bird<br><br> As features desenvolvidas foram: <ul><li>Salto do personagem;</li> <li>Tela de menu inicial;</li> <li>Sistema de pontuação;</li> <li>Play/Pause durante a partida;</li> <li>Sistema de medalhas (bronze, prata, ouro e platina);</li><li>Animações customizadas.</li></ul></p>"
     },
     {

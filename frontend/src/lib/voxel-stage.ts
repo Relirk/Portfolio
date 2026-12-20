@@ -46,6 +46,8 @@ type Options = {
 const CUBE_DEPTH = 2;
 const SPREAD = 9;
 const MAX_PIXELS = 2_200_000;
+/** Burst from which the cubes have no size left. */
+const GONE = 2.4;
 
 const vertexShader = `#version 300 es
 layout(location=0) in vec3 aPosition;
@@ -207,7 +209,7 @@ export function createVoxelStage({
   onAllBroken,
 }: Options) {
   const gl = canvas.getContext("webgl2", { alpha: true, antialias: true });
-  if (!gl) return null;
+  if (!gl || gl.isContextLost()) return null;
 
   const program = createProgram(gl, vertexShader, fragmentShader);
   const uniform = (name: string) => gl.getUniformLocation(program, name);
@@ -379,6 +381,7 @@ export function createVoxelStage({
       body.x = at.x * perspective;
       body.y = at.y * perspective;
       body.radius = body.size * anchor.height * perspective * 0.75;
+      if (body.burst > GONE || Math.abs(body.x) > size.width / 2 + body.radius) continue;
 
       const cy = Math.cos(body.yaw);
       const sy = Math.sin(body.yaw);
@@ -476,9 +479,12 @@ export function createVoxelStage({
   );
   visibility.observe(canvas);
 
-  area.addEventListener("pointermove", onMove, { passive: true });
-  area.addEventListener("pointerleave", onLeave);
-  if (!still) area.addEventListener("pointerdown", onPress);
+  // In the "free" layout a press belongs to the owner and breaks nothing.
+  if (layout !== "free") {
+    area.addEventListener("pointermove", onMove, { passive: true });
+    area.addEventListener("pointerleave", onLeave);
+    if (!still) area.addEventListener("pointerdown", onPress);
+  }
   canvas.addEventListener("webglcontextlost", pause);
 
   return () => {

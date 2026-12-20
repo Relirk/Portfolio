@@ -11,6 +11,7 @@ type Options = {
   onScore: (score: number) => void;
   onHeart: (held: boolean) => void;
   onEnd: (score: number) => void;
+  onSound: (sound: "jump" | "coin" | "heart" | "hit") => void;
 };
 
 export type Runner = {
@@ -56,7 +57,14 @@ const boxes = items.map(({ sprite, size }) => {
 });
 
 /** Returns null when the browser has no WebGL2. */
-export function createRunner({ canvas, ground, onScore, onHeart, onEnd }: Options): Runner | null {
+export function createRunner({
+  canvas,
+  ground,
+  onScore,
+  onHeart,
+  onEnd,
+  onSound,
+}: Options): Runner | null {
   let phase: "ready" | "running" | "over" = "ready";
   let time = 0;
   let endedAt = -COOLDOWN;
@@ -145,6 +153,7 @@ export function createRunner({ canvas, ground, onScore, onHeart, onEnd }: Option
     if (phase === "running" && height === 0 && pressedAt >= 0) {
       rise = JUMP;
       pressedAt = -1;
+      onSound("jump");
     }
     if (time - pressedAt > PRESS_MEMORY) pressedAt = -1;
     if (rise !== 0 || height > 0) {
@@ -182,6 +191,7 @@ export function createRunner({ canvas, ground, onScore, onHeart, onEnd }: Option
           safeUntil = time + SAFE;
           bodies[0].velocity = 9;
           onHeart(false);
+          onSound("hit");
           continue;
         }
         phase = "over";
@@ -197,8 +207,10 @@ export function createRunner({ canvas, ground, onScore, onHeart, onEnd }: Option
       if (item === heartItem) {
         heart = true;
         onHeart(true);
+        onSound("heart");
       } else {
         coins++;
+        onSound("coin");
       }
     }
     const total = Math.floor(distance * POINTS_PER_LENGTH) + coins * COIN_POINTS;
@@ -231,8 +243,9 @@ export function createRunner({ canvas, ground, onScore, onHeart, onEnd }: Option
     },
     destroy() {
       stop();
-      // Browsers keep few WebGL contexts alive; this one is not needed again.
-      canvas.getContext("webgl2")?.getExtension("WEBGL_lose_context")?.loseContext();
+      // Browsers keep few WebGL contexts alive; this one is not needed again,
+      // unless React only restarts the effect, as it does in development.
+      if (!canvas.isConnected) canvas.getContext("webgl2")?.getExtension("WEBGL_lose_context")?.loseContext();
     },
   };
 }
